@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom';
+import { motion } from 'framer-motion';
 import { Calendar, Images, MapPin, Star } from 'lucide-react';
 import { useLanguage } from '../../context/LanguageContext';
 import type { Project } from '../../types';
@@ -13,6 +14,7 @@ export function ProjectCard({ project }: ProjectCardProps) {
     project.images.find((im) => im.id === project.coverImageId) || project.images[0];
 
   return (
+    <motion.div whileTap={{ scale: 0.985 }} className="h-full">
     <Link
       to={`/projects/${project.slug}`}
       className="group flex flex-col bg-white rounded-2xl border border-slate-200/80 overflow-hidden shadow-sm hover:shadow-xl hover:border-brand-300 transition-all duration-300 hover:-translate-y-1 h-full"
@@ -81,5 +83,6 @@ export function ProjectCard({ project }: ProjectCardProps) {
         </div>
       </div>
     </Link>
+    </motion.div>
   );
 }

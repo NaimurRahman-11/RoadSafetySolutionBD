@@ -37,7 +37,7 @@ export function GalleryHighlightCarousel({ items, onOpenLightbox }: GalleryHighl
       <div className="overflow-hidden" ref={emblaRef}>
         <div className="flex">
           {items.map((item, idx) => (
-            <div key={item.id} className="min-w-0 shrink-0 grow-0 basis-full relative aspect-[16/9] sm:aspect-[21/9]">
+            <div key={item.id} className="min-w-0 shrink-0 grow-0 basis-full relative aspect-[4/3] sm:aspect-[16/9] lg:aspect-[21/9]">
               <img
                 src={item.url}
                 alt={item.caption || item.projectTitle}

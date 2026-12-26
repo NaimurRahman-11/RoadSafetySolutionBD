@@ -15,7 +15,7 @@ export function Footer() {
     <footer className="bg-asphalt-950 text-slate-300 relative overflow-hidden">
       <div className="road-stripe w-full opacity-90" />
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-14 pb-24 sm:py-14">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10">
           {/* Brand */}
           <div className="space-y-4">

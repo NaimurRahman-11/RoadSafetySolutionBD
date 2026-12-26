@@ -29,6 +29,27 @@
   html {
     scroll-behavior: smooth;
     font-family: var(--font-body);
+    -webkit-text-size-adjust: 100%;
+    overflow-x: clip;
+  }
+
+  body {
+    -webkit-tap-highlight-color: transparent;
+    overflow-x: clip;
+    overscroll-behavior-y: none;
+  }
+
+  a, button {
+    touch-action: manipulation;
+  }
+
+  /* Prevent iOS Safari auto-zoom on focused form fields */
+  @media (max-width: 639px) {
+    input:not([type="checkbox"]):not([type="radio"]):not([type="file"]),
+    select,
+    textarea {
+      font-size: 16px !important;
+    }
   }
 
   h1, h2, h3, h4, h5, h6 {
@@ -48,7 +69,16 @@
   }
 }
 
-/* Signature reflective highway dashed line motif */
+/* Signature animated reflective highway dashed line motif */
+@keyframes roadDashScroll {
+  from {
+    background-position-x: 0px;
+  }
+  to {
+    background-position-x: 48px;
+  }
+}
+
 .road-stripe {
   background-image: repeating-linear-gradient(
     90deg,
@@ -57,7 +87,9 @@
     transparent 28px,
     transparent 48px
   );
+  background-size: 48px 4px;
   height: 4px;
+  animation: roadDashScroll 1.8s linear infinite;
 }
 
 .road-stripe-light {
@@ -71,10 +103,60 @@
   height: 2px;
 }
 
+@keyframes floatSlow {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+.animate-float-slow {
+  animation: floatSlow 5.5s ease-in-out infinite;
+}
+
+@keyframes pulseRing {
+  0% {
+    transform: scale(0.95);
+    opacity: 0.7;
+  }
+  70% {
+    transform: scale(1.35);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1.35);
+    opacity: 0;
+  }
+}
+
+.animate-pulse-ring {
+  animation: pulseRing 2.2s cubic-bezier(0.215, 0.61, 0.355, 1) infinite;
+}
+
 .asphalt-grid {
   background-image:
     radial-gradient(circle at 1px 1px, rgba(255, 255, 255, 0.06) 1px, transparent 0);
   background-size: 28px 28px;
+}
+
+/* Hide scrollbars cleanly for horizontal pill strips on mobile */
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* iOS safe-area utility helpers */
+.safe-pb {
+  padding-bottom: max(0.75rem, env(safe-area-inset-bottom));
+}
+
+.safe-pt {
+  padding-top: env(safe-area-inset-top);
 }
 
 /* Subtle scrollbar */
@@ -96,5 +178,10 @@
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
+  }
+  .road-stripe,
+  .animate-float-slow,
+  .animate-pulse-ring {
+    animation: none !important;
   }
 }

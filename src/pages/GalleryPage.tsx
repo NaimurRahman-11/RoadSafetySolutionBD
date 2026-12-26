@@ -97,14 +97,14 @@ export function GalleryPage() {
 
           {/* Filter Pills + Masonry Grid */}
           <div className="space-y-6">
-            <div className="flex flex-wrap items-center justify-between gap-4">
-              <div className="flex flex-wrap items-center gap-2">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div className="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1 -mx-4 px-4 sm:mx-0 sm:px-0">
                 {tabs.map((tab) => (
                   <button
                     key={tab.key}
                     type="button"
                     onClick={() => setFilter(tab.key)}
-                    className={`rounded-full px-4 py-2 text-xs sm:text-sm font-semibold transition-all ${
+                    className={`rounded-full px-4 py-2.5 text-xs sm:text-sm font-semibold transition-all whitespace-nowrap shrink-0 ${
                       filter === tab.key
                         ? 'bg-brand-600 text-white shadow-sm'
                         : 'bg-white border border-slate-200 text-slate-700 hover:bg-slate-100'
@@ -115,7 +115,7 @@ export function GalleryPage() {
                   </button>
                 ))}
               </div>
-              <span className="text-xs font-medium text-slate-500">
+              <span className="text-xs font-medium text-slate-500 shrink-0">
                 {filtered.length} {t.galleryPage.photosSuffix}
               </span>
             </div>
