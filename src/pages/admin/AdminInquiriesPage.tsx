@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useState } from 'react';
-import { MessageCircle, Phone, Trash2 } from 'lucide-react';
+import { Phone, Trash2 } from 'lucide-react';
+import { WhatsAppIcon } from '../../components/ui/WhatsAppIcon';
 import { AdminLayout } from '../../components/admin/AdminLayout';
 import { useSite } from '../../context/SiteContext';
 import { dataService } from '../../lib/dataService';
@@ -103,7 +104,7 @@ export function AdminInquiriesPage() {
                   rel="noreferrer"
                   className="inline-flex items-center gap-1.5 rounded-lg bg-[#25D366] hover:bg-[#1fbd5a] text-white px-3 py-1.5 text-xs font-semibold"
                 >
-                  <MessageCircle className="w-3.5 h-3.5" />
+                  <WhatsAppIcon className="w-3.5 h-3.5" />
                   WhatsApp Reply
                 </a>
                 {inq.email && <span className="text-xs text-slate-500 ml-2">{inq.email}</span>}

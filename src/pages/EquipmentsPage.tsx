@@ -34,6 +34,8 @@ export function EquipmentsPage() {
                 <img
                   src={eq.image}
                   alt={lang === 'bn' ? eq.nameBn : eq.name}
+                  loading="lazy"
+                  decoding="async"
                   className="w-full h-72 lg:h-full object-cover"
                 />
               </div>

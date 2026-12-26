@@ -23,12 +23,12 @@ export function ClientsPage() {
       <section className="py-14 bg-white">
         <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 md:grid-cols-2 gap-8">
           <div className="rounded-3xl border border-slate-200 p-8 bg-slate-50/70 space-y-4">
-            <img src="/assets/rhd-logo.png" alt="RHD" className="h-16 w-auto object-contain" />
+            <img src="/assets/rhd-logo.webp" alt="RHD" loading="lazy" decoding="async" className="h-16 w-auto object-contain" />
             <h2 className="text-xl font-extrabold text-asphalt-900">{t.clients.rhd}</h2>
             <p className="text-sm text-slate-600 leading-relaxed">{t.clients.rhdDesc}</p>
           </div>
           <div className="rounded-3xl border border-slate-200 p-8 bg-slate-50/70 space-y-4">
-            <img src="/assets/lged-logo.png" alt="LGED" className="h-16 w-auto object-contain" />
+            <img src="/assets/lged-logo.webp" alt="LGED" loading="lazy" decoding="async" className="h-16 w-auto object-contain" />
             <h2 className="text-xl font-extrabold text-asphalt-900">{t.clients.lged}</h2>
             <p className="text-sm text-slate-600 leading-relaxed">{t.clients.lgedDesc}</p>
           </div>

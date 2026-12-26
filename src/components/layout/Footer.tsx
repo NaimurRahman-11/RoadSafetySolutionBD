@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom';
-import { Mail, MapPin, MessageCircle, Phone } from 'lucide-react';
+import { Mail, MapPin, Phone } from 'lucide-react';
+import { WhatsAppIcon } from '../ui/WhatsAppIcon';
 import { useLanguage } from '../../context/LanguageContext';
 import { useSite } from '../../context/SiteContext';
 import { trackEvent } from '../../lib/analytics';
@@ -47,7 +48,7 @@ export function Footer() {
                 onClick={() => trackEvent('whatsapp_click', { location: 'footer' })}
                 className="w-9 h-9 rounded-lg bg-white/10 hover:bg-emerald-500 text-white flex items-center justify-center transition-colors"
               >
-                <MessageCircle className="w-4 h-4" />
+                <WhatsAppIcon className="w-4 h-4" />
               </a>
             </div>
           </div>

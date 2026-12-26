@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import { ArrowRight, MessageCircle } from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
+import { WhatsAppIcon } from '../ui/WhatsAppIcon';
 import { ScrollReveal } from '../ui/MotionPrimitives';
 import { useLanguage } from '../../context/LanguageContext';
 import { useSite } from '../../context/SiteContext';
@@ -44,7 +45,7 @@ export function CTABanner() {
                     onClick={() => trackEvent('whatsapp_click', { location: 'cta_banner' })}
                     className="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-xl bg-white/15 hover:bg-white/25 border border-white/25 text-white px-6 py-3.5 text-sm font-semibold transition-colors backdrop-blur-sm"
                   >
-                    <MessageCircle className="w-4 h-4" />
+                    <WhatsAppIcon className="w-4 h-4" />
                     <span>{t.cta.whatsappBtn}</span>
                   </a>
                 </motion.div>

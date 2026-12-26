@@ -25,6 +25,7 @@ export function ProjectCard({ project }: ProjectCardProps) {
             src={cover.thumbUrl || cover.url}
             alt={project.title}
             loading="lazy"
+            decoding="async"
             className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
           />
         ) : (
@@ -36,7 +37,7 @@ export function ProjectCard({ project }: ProjectCardProps) {
         {/* Top badges */}
         <div className="absolute top-3 left-3 right-3 flex items-start justify-between gap-2">
           <div className="flex flex-wrap items-center gap-1.5">
-            <span className="inline-flex items-center rounded-full bg-asphalt-900/85 backdrop-blur-sm text-white px-2.5 py-0.5 text-[11px] font-semibold">
+            <span className="inline-flex items-center rounded-full bg-asphalt-900/90 text-white px-2.5 py-0.5 text-[11px] font-semibold">
               {project.clientType}
             </span>
             {project.isBookmarked && (
@@ -47,7 +48,7 @@ export function ProjectCard({ project }: ProjectCardProps) {
             )}
           </div>
           {project.images.length > 0 && (
-            <span className="inline-flex items-center gap-1 rounded-full bg-black/60 backdrop-blur-sm text-white px-2.5 py-0.5 text-[11px] font-medium">
+            <span className="inline-flex items-center gap-1 rounded-full bg-black/70 text-white px-2.5 py-0.5 text-[11px] font-medium">
               <Images className="w-3 h-3" />
               {project.images.length}
             </span>

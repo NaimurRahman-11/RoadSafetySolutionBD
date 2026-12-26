@@ -41,6 +41,8 @@ export function GalleryHighlightCarousel({ items, onOpenLightbox }: GalleryHighl
               <img
                 src={item.url}
                 alt={item.caption || item.projectTitle}
+                loading={idx === 0 ? 'eager' : 'lazy'}
+                decoding="async"
                 className="w-full h-full object-cover"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-asphalt-950/90 via-asphalt-950/20 to-transparent" />

@@ -41,11 +41,11 @@ export function TrustStats() {
             </p>
             <div className="flex flex-wrap items-center justify-center gap-3 sm:gap-5">
               <div className="inline-flex items-center gap-2 bg-slate-50 border border-slate-200/80 rounded-xl px-3.5 py-2">
-                <img src="/assets/rhd-logo.png" alt="RHD" className="h-7 sm:h-8 w-auto object-contain" />
+                <img src="/assets/rhd-logo.webp" alt="RHD" loading="lazy" decoding="async" className="h-7 sm:h-8 w-auto object-contain" />
                 <span className="text-xs font-semibold text-asphalt-800">RHD</span>
               </div>
               <div className="inline-flex items-center gap-2 bg-slate-50 border border-slate-200/80 rounded-xl px-3.5 py-2">
-                <img src="/assets/lged-logo.png" alt="LGED" className="h-7 sm:h-8 w-auto object-contain" />
+                <img src="/assets/lged-logo.webp" alt="LGED" loading="lazy" decoding="async" className="h-7 sm:h-8 w-auto object-contain" />
                 <span className="text-xs font-semibold text-asphalt-800">LGED</span>
               </div>
             </div>

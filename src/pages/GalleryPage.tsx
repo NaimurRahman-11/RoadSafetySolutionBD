@@ -135,19 +135,20 @@ export function GalleryPage() {
                     src={item.thumbUrl || item.url}
                     alt={item.caption || item.projectTitle}
                     loading="lazy"
-                    className="w-full h-auto object-cover transition-transform duration-500 group-hover:scale-105"
+                    decoding="async"
+                    className="w-full h-auto object-cover transition-transform duration-300 group-hover:scale-[1.03]"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-4">
                     <div className="flex items-end justify-between gap-2">
                       <div>
-                        <span className="inline-block rounded-full bg-white/20 backdrop-blur-sm text-white text-[10px] font-semibold px-2 py-0.5 mb-1">
+                        <span className="inline-block rounded-full bg-black/60 text-white text-[10px] font-semibold px-2 py-0.5 mb-1">
                           {item.clientType} · {item.district}
                         </span>
                         <p className="text-white text-sm font-semibold leading-snug">
                           {item.projectTitle}
                         </p>
                       </div>
-                      <span className="w-8 h-8 rounded-full bg-white/20 backdrop-blur-sm text-white flex items-center justify-center shrink-0">
+                      <span className="w-8 h-8 rounded-full bg-black/60 text-white flex items-center justify-center shrink-0">
                         <Maximize2 className="w-4 h-4" />
                       </span>
                     </div>

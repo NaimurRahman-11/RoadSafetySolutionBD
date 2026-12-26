@@ -13,11 +13,14 @@ export function HeroSection() {
       {/* Background image with gentle zoom-settle animation */}
       <div className="absolute inset-0 overflow-hidden">
         <motion.img
-          src="/assets/hero-marking.png"
+          src="/assets/hero-marking.webp"
           alt="Thermoplastic road marking in Bangladesh"
-          initial={{ scale: 1.08, opacity: 0.25 }}
+          loading="eager"
+          decoding="async"
+          fetchPriority="high"
+          initial={{ scale: 1.06, opacity: 0.25 }}
           animate={{ scale: 1, opacity: 0.35 }}
-          transition={{ duration: 1.2, ease: EASE }}
+          transition={{ duration: 1.1, ease: EASE }}
           className="w-full h-full object-cover"
         />
         <div className="absolute inset-0 bg-gradient-to-r from-asphalt-950 via-asphalt-950/90 to-asphalt-900/60" />
@@ -112,8 +115,11 @@ export function HeroSection() {
             <div className="relative rounded-2xl overflow-hidden border border-white/15 bg-white/5 backdrop-blur-sm p-2 shadow-2xl animate-float-slow">
               <div className="aspect-[4/3] rounded-xl overflow-hidden relative">
                 <img
-                  src="/assets/hero-marking.png"
+                  src="/assets/hero-marking.webp"
                   alt="Highway thermoplastic line marking execution"
+                  loading="eager"
+                  decoding="async"
+                  fetchPriority="high"
                   className="w-full h-full object-cover"
                 />
                 <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-asphalt-950/90 via-asphalt-950/45 to-transparent p-3.5 sm:p-4 flex items-end justify-between gap-3">
@@ -126,8 +132,8 @@ export function HeroSection() {
                     </p>
                   </div>
                   <div className="flex items-center gap-1.5 shrink-0 bg-white/95 rounded-lg px-2 py-1 shadow-sm">
-                    <img src="/assets/rhd-logo.png" alt="RHD" className="h-5 sm:h-6 w-auto object-contain" />
-                    <img src="/assets/lged-logo.png" alt="LGED" className="h-5 sm:h-6 w-auto object-contain" />
+                    <img src="/assets/rhd-logo.webp" alt="RHD" width={40} height={24} className="h-5 sm:h-6 w-auto object-contain" />
+                    <img src="/assets/lged-logo.webp" alt="LGED" width={24} height={24} className="h-5 sm:h-6 w-auto object-contain" />
                   </div>
                 </div>
               </div>

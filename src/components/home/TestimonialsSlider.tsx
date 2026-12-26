@@ -36,8 +36,10 @@ export function TestimonialsSlider() {
                     </p>
                   </div>
                   <img
-                    src={item.organization === 'LGED' ? '/assets/lged-logo.png' : '/assets/rhd-logo.png'}
+                    src={item.organization === 'LGED' ? '/assets/lged-logo.webp' : '/assets/rhd-logo.webp'}
                     alt={item.organization}
+                    loading="lazy"
+                    decoding="async"
                     className="h-9 w-auto object-contain opacity-90"
                   />
                 </div>

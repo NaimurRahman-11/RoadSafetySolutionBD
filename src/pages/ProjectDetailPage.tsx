@@ -6,11 +6,11 @@ import {
   Calendar,
   MapPin,
   Maximize2,
-  MessageCircle,
   Share2,
   Star,
   Wrench,
 } from 'lucide-react';
+import { WhatsAppIcon } from '../components/ui/WhatsAppIcon';
 import { LightboxModal } from '../components/gallery/LightboxModal';
 import { ProjectCard } from '../components/projects/ProjectCard';
 import { SEOHead } from '../components/layout/SEOHead';
@@ -215,7 +215,7 @@ export function ProjectDetailPage() {
                     onClick={() => trackEvent('whatsapp_click', { location: 'project_detail' })}
                     className="flex-1 inline-flex items-center justify-center gap-2 rounded-xl bg-brand-600 hover:bg-brand-700 text-white px-4 py-3 text-sm font-semibold transition-colors"
                   >
-                    <MessageCircle className="w-4 h-4" />
+                    <WhatsAppIcon className="w-4 h-4" />
                     Inquire Similar Work
                   </a>
                   <button

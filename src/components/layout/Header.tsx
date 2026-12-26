@@ -1,7 +1,8 @@
 import { useEffect, useState } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
 import { AnimatePresence, motion } from 'framer-motion';
-import { Globe, Lock, Mail, Menu, MessageCircle, Phone, X } from 'lucide-react';
+import { Globe, Lock, Mail, Menu, Phone, X } from 'lucide-react';
+import { WhatsAppIcon } from '../ui/WhatsAppIcon';
 import { useLanguage } from '../../context/LanguageContext';
 import { useSite } from '../../context/SiteContext';
 import { trackEvent } from '../../lib/analytics';
@@ -80,7 +81,7 @@ export function Header() {
               onClick={() => trackEvent('whatsapp_click', { location: 'topbar' })}
               className="hidden sm:inline-flex items-center gap-1 text-emerald-300 hover:text-emerald-200 transition-colors font-medium"
             >
-              <MessageCircle className="w-3.5 h-3.5" />
+              <WhatsAppIcon className="w-3.5 h-3.5" />
               <span>{t.nav.whatsapp}</span>
             </a>
             <span className="hidden sm:inline text-white/20">|</span>

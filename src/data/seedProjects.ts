@@ -27,7 +27,7 @@ export const INITIAL_EQUIPMENTS: EquipmentItem[] = [
     descriptionBn:
       'সঠিক তাপমাত্রায় (১৮০°C–২১০°C) থার্মোপ্লাস্টিক গলানোর জন্য হেভি-ডিউটি হট-মেল্ট কেটল, যা সড়কে মজবুত সংযোজন নিশ্চিত করে।',
     specs: ['Consistent temperature control', 'High batch output for highways', 'Uniform agitator mixing'],
-    image: '/assets/equip-kettle.jpg',
+    image: '/assets/equip-kettle.webp',
   },
   {
     id: 'eq-2',
@@ -40,7 +40,7 @@ export const INITIAL_EQUIPMENTS: EquipmentItem[] = [
     descriptionBn:
       'গ্লাস-বিড ডিসপেন্সারযুক্ত নিখুঁত রোড মার্কিং মেশিন, যা পরিচ্ছন্ন লেন লাইন ও জেব্রা ক্রসিং তৈরি করে।',
     specs: ['Adjustable line width shoes', 'Integrated reflective bead spreader', 'Clean sharp-edge finishing'],
-    image: '/assets/equip-machine.jpg',
+    image: '/assets/equip-machine.webp',
   },
   {
     id: 'eq-3',
@@ -53,7 +53,7 @@ export const INITIAL_EQUIPMENTS: EquipmentItem[] = [
     descriptionBn:
       'মার্কিংয়ের আগে রাস্তা থেকে ধুলা ও আলগা কণা পরিষ্কার করে থার্মোপ্লাস্টিকের স্থায়িত্ব বৃদ্ধি করে।',
     specs: ['Cordless field mobility', 'Fast pre-marking dust clearing', 'Improved adhesive bond life'],
-    image: '/assets/equip-blower.jpg',
+    image: '/assets/equip-blower.webp',
   },
 ];
 
@@ -101,22 +101,25 @@ export const SEED_PROJECTS: Project[] = [
     "images": [
       {
         "id": "img-1-1",
-        "url": "/assets/projects/project-at-sapahar-lged-naogaon-1.jpg",
-        "thumbUrl": "/assets/projects/project-at-sapahar-lged-naogaon-1.jpg",
+        "url": "/assets/projects/project-at-sapahar-lged-naogaon-1.webp",
+        "thumbUrl": "/assets/projects/project-at-sapahar-lged-naogaon-1-thumb.webp",
+        "sizeKb": 42,
         "caption": "Project at Sapahar LGED, Naogaon — Site Photo 1",
         "sortOrder": 0
       },
       {
         "id": "img-1-2",
-        "url": "/assets/projects/project-at-sapahar-lged-naogaon-2.jpg",
-        "thumbUrl": "/assets/projects/project-at-sapahar-lged-naogaon-2.jpg",
+        "url": "/assets/projects/project-at-sapahar-lged-naogaon-2.webp",
+        "thumbUrl": "/assets/projects/project-at-sapahar-lged-naogaon-2-thumb.webp",
+        "sizeKb": 71,
         "caption": "Project at Sapahar LGED, Naogaon — Site Photo 2",
         "sortOrder": 1
       },
       {
         "id": "img-1-3",
-        "url": "/assets/projects/project-at-sapahar-lged-naogaon-3.jpeg",
-        "thumbUrl": "/assets/projects/project-at-sapahar-lged-naogaon-3.jpeg",
+        "url": "/assets/projects/project-at-sapahar-lged-naogaon-3.webp",
+        "thumbUrl": "/assets/projects/project-at-sapahar-lged-naogaon-3-thumb.webp",
+        "sizeKb": 310,
         "caption": "Project at Sapahar LGED, Naogaon — Site Photo 3",
         "sortOrder": 2
       }
@@ -142,15 +145,17 @@ export const SEED_PROJECTS: Project[] = [
     "images": [
       {
         "id": "img-2-1",
-        "url": "/assets/projects/project-at-dhunat-lged-bogura-1.jpg",
-        "thumbUrl": "/assets/projects/project-at-dhunat-lged-bogura-1.jpg",
+        "url": "/assets/projects/project-at-dhunat-lged-bogura-1.webp",
+        "thumbUrl": "/assets/projects/project-at-dhunat-lged-bogura-1-thumb.webp",
+        "sizeKb": 101,
         "caption": "Project at Dhunat LGED, Bogura — Site Photo 1",
         "sortOrder": 0
       },
       {
         "id": "img-2-2",
-        "url": "/assets/projects/project-at-dhunat-lged-bogura-2.jpg",
-        "thumbUrl": "/assets/projects/project-at-dhunat-lged-bogura-2.jpg",
+        "url": "/assets/projects/project-at-dhunat-lged-bogura-2.webp",
+        "thumbUrl": "/assets/projects/project-at-dhunat-lged-bogura-2-thumb.webp",
+        "sizeKb": 129,
         "caption": "Project at Dhunat LGED, Bogura — Site Photo 2",
         "sortOrder": 1
       }
@@ -176,29 +181,33 @@ export const SEED_PROJECTS: Project[] = [
     "images": [
       {
         "id": "img-3-1",
-        "url": "/assets/projects/road-marking-thermoplastic-project-at-atrai-naogaon-1.jpeg",
-        "thumbUrl": "/assets/projects/road-marking-thermoplastic-project-at-atrai-naogaon-1.jpeg",
+        "url": "/assets/projects/road-marking-thermoplastic-project-at-atrai-naogaon-1.webp",
+        "thumbUrl": "/assets/projects/road-marking-thermoplastic-project-at-atrai-naogaon-1-thumb.webp",
+        "sizeKb": 67,
         "caption": "Project at Atrai, Naogaon — Site Photo 1",
         "sortOrder": 0
       },
       {
         "id": "img-3-2",
-        "url": "/assets/projects/road-marking-thermoplastic-project-at-atrai-naogaon-2.jpeg",
-        "thumbUrl": "/assets/projects/road-marking-thermoplastic-project-at-atrai-naogaon-2.jpeg",
+        "url": "/assets/projects/road-marking-thermoplastic-project-at-atrai-naogaon-2.webp",
+        "thumbUrl": "/assets/projects/road-marking-thermoplastic-project-at-atrai-naogaon-2-thumb.webp",
+        "sizeKb": 47,
         "caption": "Project at Atrai, Naogaon — Site Photo 2",
         "sortOrder": 1
       },
       {
         "id": "img-3-3",
-        "url": "/assets/projects/road-marking-thermoplastic-project-at-atrai-naogaon-3.jpeg",
-        "thumbUrl": "/assets/projects/road-marking-thermoplastic-project-at-atrai-naogaon-3.jpeg",
+        "url": "/assets/projects/road-marking-thermoplastic-project-at-atrai-naogaon-3.webp",
+        "thumbUrl": "/assets/projects/road-marking-thermoplastic-project-at-atrai-naogaon-3-thumb.webp",
+        "sizeKb": 248,
         "caption": "Project at Atrai, Naogaon — Site Photo 3",
         "sortOrder": 2
       },
       {
         "id": "img-3-4",
-        "url": "/assets/projects/road-marking-thermoplastic-project-at-atrai-naogaon-4.jpg",
-        "thumbUrl": "/assets/projects/road-marking-thermoplastic-project-at-atrai-naogaon-4.jpg",
+        "url": "/assets/projects/road-marking-thermoplastic-project-at-atrai-naogaon-4.webp",
+        "thumbUrl": "/assets/projects/road-marking-thermoplastic-project-at-atrai-naogaon-4-thumb.webp",
+        "sizeKb": 50,
         "caption": "Project at Atrai, Naogaon — Site Photo 4",
         "sortOrder": 3
       }
@@ -224,36 +233,41 @@ export const SEED_PROJECTS: Project[] = [
     "images": [
       {
         "id": "img-4-1",
-        "url": "/assets/projects/road-marking-thermoplastic-project-at-tin-matha-bogra-1.jpeg",
-        "thumbUrl": "/assets/projects/road-marking-thermoplastic-project-at-tin-matha-bogra-1.jpeg",
+        "url": "/assets/projects/road-marking-thermoplastic-project-at-tin-matha-bogra-1.webp",
+        "thumbUrl": "/assets/projects/road-marking-thermoplastic-project-at-tin-matha-bogra-1-thumb.webp",
+        "sizeKb": 248,
         "caption": "Project at Tin Matha, Bogra — Site Photo 1",
         "sortOrder": 0
       },
       {
         "id": "img-4-2",
-        "url": "/assets/projects/road-marking-thermoplastic-project-at-tin-matha-bogra-2.jpeg",
-        "thumbUrl": "/assets/projects/road-marking-thermoplastic-project-at-tin-matha-bogra-2.jpeg",
+        "url": "/assets/projects/road-marking-thermoplastic-project-at-tin-matha-bogra-2.webp",
+        "thumbUrl": "/assets/projects/road-marking-thermoplastic-project-at-tin-matha-bogra-2-thumb.webp",
+        "sizeKb": 304,
         "caption": "Project at Tin Matha, Bogra — Site Photo 2",
         "sortOrder": 1
       },
       {
         "id": "img-4-3",
-        "url": "/assets/projects/road-marking-thermoplastic-project-at-tin-matha-bogra-3.jpeg",
-        "thumbUrl": "/assets/projects/road-marking-thermoplastic-project-at-tin-matha-bogra-3.jpeg",
+        "url": "/assets/projects/road-marking-thermoplastic-project-at-tin-matha-bogra-3.webp",
+        "thumbUrl": "/assets/projects/road-marking-thermoplastic-project-at-tin-matha-bogra-3-thumb.webp",
+        "sizeKb": 131,
         "caption": "Project at Tin Matha, Bogra — Site Photo 3",
         "sortOrder": 2
       },
       {
         "id": "img-4-4",
-        "url": "/assets/projects/road-marking-thermoplastic-project-at-tin-matha-bogra-4.jpeg",
-        "thumbUrl": "/assets/projects/road-marking-thermoplastic-project-at-tin-matha-bogra-4.jpeg",
+        "url": "/assets/projects/road-marking-thermoplastic-project-at-tin-matha-bogra-4.webp",
+        "thumbUrl": "/assets/projects/road-marking-thermoplastic-project-at-tin-matha-bogra-4-thumb.webp",
+        "sizeKb": 370,
         "caption": "Project at Tin Matha, Bogra — Site Photo 4",
         "sortOrder": 3
       },
       {
         "id": "img-4-5",
-        "url": "/assets/projects/road-marking-thermoplastic-project-at-tin-matha-bogra-5.jpg",
-        "thumbUrl": "/assets/projects/road-marking-thermoplastic-project-at-tin-matha-bogra-5.jpg",
+        "url": "/assets/projects/road-marking-thermoplastic-project-at-tin-matha-bogra-5.webp",
+        "thumbUrl": "/assets/projects/road-marking-thermoplastic-project-at-tin-matha-bogra-5-thumb.webp",
+        "sizeKb": 102,
         "caption": "Project at Tin Matha, Bogra — Site Photo 5",
         "sortOrder": 4
       }
@@ -279,36 +293,41 @@ export const SEED_PROJECTS: Project[] = [
     "images": [
       {
         "id": "img-5-1",
-        "url": "/assets/projects/kusumba-mosque-naogaon-1.jpeg",
-        "thumbUrl": "/assets/projects/kusumba-mosque-naogaon-1.jpeg",
+        "url": "/assets/projects/kusumba-mosque-naogaon-1.webp",
+        "thumbUrl": "/assets/projects/kusumba-mosque-naogaon-1-thumb.webp",
+        "sizeKb": 310,
         "caption": "Kusumba Mosque, Naogaon — Site Photo 1",
         "sortOrder": 0
       },
       {
         "id": "img-5-2",
-        "url": "/assets/projects/kusumba-mosque-naogaon-2.jpeg",
-        "thumbUrl": "/assets/projects/kusumba-mosque-naogaon-2.jpeg",
+        "url": "/assets/projects/kusumba-mosque-naogaon-2.webp",
+        "thumbUrl": "/assets/projects/kusumba-mosque-naogaon-2-thumb.webp",
+        "sizeKb": 168,
         "caption": "Kusumba Mosque, Naogaon — Site Photo 2",
         "sortOrder": 1
       },
       {
         "id": "img-5-3",
-        "url": "/assets/projects/kusumba-mosque-naogaon-3.jpg",
-        "thumbUrl": "/assets/projects/kusumba-mosque-naogaon-3.jpg",
+        "url": "/assets/projects/kusumba-mosque-naogaon-3.webp",
+        "thumbUrl": "/assets/projects/kusumba-mosque-naogaon-3-thumb.webp",
+        "sizeKb": 199,
         "caption": "Kusumba Mosque, Naogaon — Site Photo 3",
         "sortOrder": 2
       },
       {
         "id": "img-5-4",
-        "url": "/assets/projects/kusumba-mosque-naogaon-4.jpg",
-        "thumbUrl": "/assets/projects/kusumba-mosque-naogaon-4.jpg",
+        "url": "/assets/projects/kusumba-mosque-naogaon-4.webp",
+        "thumbUrl": "/assets/projects/kusumba-mosque-naogaon-4-thumb.webp",
+        "sizeKb": 129,
         "caption": "Kusumba Mosque, Naogaon — Site Photo 4",
         "sortOrder": 3
       },
       {
         "id": "img-5-5",
-        "url": "/assets/projects/kusumba-mosque-naogaon-5.jpg",
-        "thumbUrl": "/assets/projects/kusumba-mosque-naogaon-5.jpg",
+        "url": "/assets/projects/kusumba-mosque-naogaon-5.webp",
+        "thumbUrl": "/assets/projects/kusumba-mosque-naogaon-5-thumb.webp",
+        "sizeKb": 59,
         "caption": "Kusumba Mosque, Naogaon — Site Photo 5",
         "sortOrder": 4
       }
@@ -334,29 +353,33 @@ export const SEED_PROJECTS: Project[] = [
     "images": [
       {
         "id": "img-6-1",
-        "url": "/assets/projects/project-at-dhunat-bogra-1.jpg",
-        "thumbUrl": "/assets/projects/project-at-dhunat-bogra-1.jpg",
+        "url": "/assets/projects/project-at-dhunat-bogra-1.webp",
+        "thumbUrl": "/assets/projects/project-at-dhunat-bogra-1-thumb.webp",
+        "sizeKb": 87,
         "caption": "Project at Dhunat, Bogra — Site Photo 1",
         "sortOrder": 0
       },
       {
         "id": "img-6-2",
-        "url": "/assets/projects/project-at-dhunat-bogra-2.jpg",
-        "thumbUrl": "/assets/projects/project-at-dhunat-bogra-2.jpg",
+        "url": "/assets/projects/project-at-dhunat-bogra-2.webp",
+        "thumbUrl": "/assets/projects/project-at-dhunat-bogra-2-thumb.webp",
+        "sizeKb": 63,
         "caption": "Project at Dhunat, Bogra — Site Photo 2",
         "sortOrder": 1
       },
       {
         "id": "img-6-3",
-        "url": "/assets/projects/project-at-dhunat-bogra-3.jpg",
-        "thumbUrl": "/assets/projects/project-at-dhunat-bogra-3.jpg",
+        "url": "/assets/projects/project-at-dhunat-bogra-3.webp",
+        "thumbUrl": "/assets/projects/project-at-dhunat-bogra-3-thumb.webp",
+        "sizeKb": 129,
         "caption": "Project at Dhunat, Bogra — Site Photo 3",
         "sortOrder": 2
       },
       {
         "id": "img-6-4",
-        "url": "/assets/projects/project-at-dhunat-bogra-4.jpg",
-        "thumbUrl": "/assets/projects/project-at-dhunat-bogra-4.jpg",
+        "url": "/assets/projects/project-at-dhunat-bogra-4.webp",
+        "thumbUrl": "/assets/projects/project-at-dhunat-bogra-4-thumb.webp",
+        "sizeKb": 74,
         "caption": "Project at Dhunat, Bogra — Site Photo 4",
         "sortOrder": 3
       }
@@ -382,29 +405,33 @@ export const SEED_PROJECTS: Project[] = [
     "images": [
       {
         "id": "img-7-1",
-        "url": "/assets/projects/project-at-sapahar-naogaon-1.jpg",
-        "thumbUrl": "/assets/projects/project-at-sapahar-naogaon-1.jpg",
+        "url": "/assets/projects/project-at-sapahar-naogaon-1.webp",
+        "thumbUrl": "/assets/projects/project-at-sapahar-naogaon-1-thumb.webp",
+        "sizeKb": 50,
         "caption": "Project at Sapahar, Naogaon — Site Photo 1",
         "sortOrder": 0
       },
       {
         "id": "img-7-2",
-        "url": "/assets/projects/project-at-sapahar-naogaon-2.jpeg",
-        "thumbUrl": "/assets/projects/project-at-sapahar-naogaon-2.jpeg",
+        "url": "/assets/projects/project-at-sapahar-naogaon-2.webp",
+        "thumbUrl": "/assets/projects/project-at-sapahar-naogaon-2-thumb.webp",
+        "sizeKb": 67,
         "caption": "Project at Sapahar, Naogaon — Site Photo 2",
         "sortOrder": 1
       },
       {
         "id": "img-7-3",
-        "url": "/assets/projects/project-at-sapahar-naogaon-3.jpg",
-        "thumbUrl": "/assets/projects/project-at-sapahar-naogaon-3.jpg",
+        "url": "/assets/projects/project-at-sapahar-naogaon-3.webp",
+        "thumbUrl": "/assets/projects/project-at-sapahar-naogaon-3-thumb.webp",
+        "sizeKb": 87,
         "caption": "Project at Sapahar, Naogaon — Site Photo 3",
         "sortOrder": 2
       },
       {
         "id": "img-7-4",
-        "url": "/assets/projects/project-at-sapahar-naogaon-4.jpeg",
-        "thumbUrl": "/assets/projects/project-at-sapahar-naogaon-4.jpeg",
+        "url": "/assets/projects/project-at-sapahar-naogaon-4.webp",
+        "thumbUrl": "/assets/projects/project-at-sapahar-naogaon-4-thumb.webp",
+        "sizeKb": 248,
         "caption": "Project at Sapahar, Naogaon — Site Photo 4",
         "sortOrder": 3
       }
@@ -430,22 +457,25 @@ export const SEED_PROJECTS: Project[] = [
     "images": [
       {
         "id": "img-8-1",
-        "url": "/assets/projects/project-at-sathmatha-bogra-1.jpg",
-        "thumbUrl": "/assets/projects/project-at-sathmatha-bogra-1.jpg",
+        "url": "/assets/projects/project-at-sathmatha-bogra-1.webp",
+        "thumbUrl": "/assets/projects/project-at-sathmatha-bogra-1-thumb.webp",
+        "sizeKb": 129,
         "caption": "Project at Sathmatha, Bogra — Site Photo 1",
         "sortOrder": 0
       },
       {
         "id": "img-8-2",
-        "url": "/assets/projects/project-at-sathmatha-bogra-2.jpg",
-        "thumbUrl": "/assets/projects/project-at-sathmatha-bogra-2.jpg",
+        "url": "/assets/projects/project-at-sathmatha-bogra-2.webp",
+        "thumbUrl": "/assets/projects/project-at-sathmatha-bogra-2-thumb.webp",
+        "sizeKb": 87,
         "caption": "Project at Sathmatha, Bogra — Site Photo 2",
         "sortOrder": 1
       },
       {
         "id": "img-8-3",
-        "url": "/assets/projects/project-at-sathmatha-bogra-3.jpg",
-        "thumbUrl": "/assets/projects/project-at-sathmatha-bogra-3.jpg",
+        "url": "/assets/projects/project-at-sathmatha-bogra-3.webp",
+        "thumbUrl": "/assets/projects/project-at-sathmatha-bogra-3-thumb.webp",
+        "sizeKb": 102,
         "caption": "Project at Sathmatha, Bogra — Site Photo 3",
         "sortOrder": 2
       }
@@ -471,22 +501,25 @@ export const SEED_PROJECTS: Project[] = [
     "images": [
       {
         "id": "img-9-1",
-        "url": "/assets/projects/project-at-tanore-lged-rajshahi-1.jpg",
-        "thumbUrl": "/assets/projects/project-at-tanore-lged-rajshahi-1.jpg",
+        "url": "/assets/projects/project-at-tanore-lged-rajshahi-1.webp",
+        "thumbUrl": "/assets/projects/project-at-tanore-lged-rajshahi-1-thumb.webp",
+        "sizeKb": 56,
         "caption": "Project at Tanore LGED, Rajshahi — Site Photo 1",
         "sortOrder": 0
       },
       {
         "id": "img-9-2",
-        "url": "/assets/projects/project-at-tanore-lged-rajshahi-2.jpeg",
-        "thumbUrl": "/assets/projects/project-at-tanore-lged-rajshahi-2.jpeg",
+        "url": "/assets/projects/project-at-tanore-lged-rajshahi-2.webp",
+        "thumbUrl": "/assets/projects/project-at-tanore-lged-rajshahi-2-thumb.webp",
+        "sizeKb": 248,
         "caption": "Project at Tanore LGED, Rajshahi — Site Photo 2",
         "sortOrder": 1
       },
       {
         "id": "img-9-3",
-        "url": "/assets/projects/project-at-tanore-lged-rajshahi-3.jpg",
-        "thumbUrl": "/assets/projects/project-at-tanore-lged-rajshahi-3.jpg",
+        "url": "/assets/projects/project-at-tanore-lged-rajshahi-3.webp",
+        "thumbUrl": "/assets/projects/project-at-tanore-lged-rajshahi-3-thumb.webp",
+        "sizeKb": 74,
         "caption": "Project at Tanore LGED, Rajshahi — Site Photo 3",
         "sortOrder": 2
       }
@@ -512,22 +545,25 @@ export const SEED_PROJECTS: Project[] = [
     "images": [
       {
         "id": "img-10-1",
-        "url": "/assets/projects/project-at-rani-nagor-lged-naogaon-1.jpg",
-        "thumbUrl": "/assets/projects/project-at-rani-nagor-lged-naogaon-1.jpg",
+        "url": "/assets/projects/project-at-rani-nagor-lged-naogaon-1.webp",
+        "thumbUrl": "/assets/projects/project-at-rani-nagor-lged-naogaon-1-thumb.webp",
+        "sizeKb": 136,
         "caption": "Project at Rani Nagor LGED, Naogaon — Site Photo 1",
         "sortOrder": 0
       },
       {
         "id": "img-10-2",
-        "url": "/assets/projects/project-at-rani-nagor-lged-naogaon-2.jpg",
-        "thumbUrl": "/assets/projects/project-at-rani-nagor-lged-naogaon-2.jpg",
+        "url": "/assets/projects/project-at-rani-nagor-lged-naogaon-2.webp",
+        "thumbUrl": "/assets/projects/project-at-rani-nagor-lged-naogaon-2-thumb.webp",
+        "sizeKb": 102,
         "caption": "Project at Rani Nagor LGED, Naogaon — Site Photo 2",
         "sortOrder": 1
       },
       {
         "id": "img-10-3",
-        "url": "/assets/projects/project-at-rani-nagor-lged-naogaon-3.jpeg",
-        "thumbUrl": "/assets/projects/project-at-rani-nagor-lged-naogaon-3.jpeg",
+        "url": "/assets/projects/project-at-rani-nagor-lged-naogaon-3.webp",
+        "thumbUrl": "/assets/projects/project-at-rani-nagor-lged-naogaon-3-thumb.webp",
+        "sizeKb": 67,
         "caption": "Project at Rani Nagor LGED, Naogaon — Site Photo 3",
         "sortOrder": 2
       }
@@ -553,15 +589,17 @@ export const SEED_PROJECTS: Project[] = [
     "images": [
       {
         "id": "img-11-1",
-        "url": "/assets/projects/project-in-front-of-brtc-market-bogura-1.jpg",
-        "thumbUrl": "/assets/projects/project-in-front-of-brtc-market-bogura-1.jpg",
+        "url": "/assets/projects/project-in-front-of-brtc-market-bogura-1.webp",
+        "thumbUrl": "/assets/projects/project-in-front-of-brtc-market-bogura-1-thumb.webp",
+        "sizeKb": 74,
         "caption": "Project In front of BRTC Market, Bogura — Site Photo 1",
         "sortOrder": 0
       },
       {
         "id": "img-11-2",
-        "url": "/assets/projects/project-in-front-of-brtc-market-bogura-2.jpg",
-        "thumbUrl": "/assets/projects/project-in-front-of-brtc-market-bogura-2.jpg",
+        "url": "/assets/projects/project-in-front-of-brtc-market-bogura-2.webp",
+        "thumbUrl": "/assets/projects/project-in-front-of-brtc-market-bogura-2-thumb.webp",
+        "sizeKb": 50,
         "caption": "Project In front of BRTC Market, Bogura — Site Photo 2",
         "sortOrder": 1
       }
@@ -587,22 +625,25 @@ export const SEED_PROJECTS: Project[] = [
     "images": [
       {
         "id": "img-12-1",
-        "url": "/assets/projects/project-at-atrai-lged-naogaon-1.jpg",
-        "thumbUrl": "/assets/projects/project-at-atrai-lged-naogaon-1.jpg",
+        "url": "/assets/projects/project-at-atrai-lged-naogaon-1.webp",
+        "thumbUrl": "/assets/projects/project-at-atrai-lged-naogaon-1-thumb.webp",
+        "sizeKb": 111,
         "caption": "Project at Atrai LGED, Naogaon — Site Photo 1",
         "sortOrder": 0
       },
       {
         "id": "img-12-2",
-        "url": "/assets/projects/project-at-atrai-lged-naogaon-2.jpg",
-        "thumbUrl": "/assets/projects/project-at-atrai-lged-naogaon-2.jpg",
+        "url": "/assets/projects/project-at-atrai-lged-naogaon-2.webp",
+        "thumbUrl": "/assets/projects/project-at-atrai-lged-naogaon-2-thumb.webp",
+        "sizeKb": 59,
         "caption": "Project at Atrai LGED, Naogaon — Site Photo 2",
         "sortOrder": 1
       },
       {
         "id": "img-12-3",
-        "url": "/assets/projects/project-at-atrai-lged-naogaon-3.jpeg",
-        "thumbUrl": "/assets/projects/project-at-atrai-lged-naogaon-3.jpeg",
+        "url": "/assets/projects/project-at-atrai-lged-naogaon-3.webp",
+        "thumbUrl": "/assets/projects/project-at-atrai-lged-naogaon-3-thumb.webp",
+        "sizeKb": 248,
         "caption": "Project at Atrai LGED, Naogaon — Site Photo 3",
         "sortOrder": 2
       }
@@ -628,36 +669,41 @@ export const SEED_PROJECTS: Project[] = [
     "images": [
       {
         "id": "img-13-1",
-        "url": "/assets/projects/project-at-bot-toli-gc-gabtoli-hat-rh-road-niamotpur-naogaon-1.jpg",
-        "thumbUrl": "/assets/projects/project-at-bot-toli-gc-gabtoli-hat-rh-road-niamotpur-naogaon-1.jpg",
+        "url": "/assets/projects/project-at-bot-toli-gc-gabtoli-hat-rh-road-niamotpur-naogaon-1.webp",
+        "thumbUrl": "/assets/projects/project-at-bot-toli-gc-gabtoli-hat-rh-road-niamotpur-naogaon-1-thumb.webp",
+        "sizeKb": 59,
         "caption": "Project at Bot Toli GC, Gabtoli Hat, R&H Road, Niamotpur, Naogaon — Site Photo 1",
         "sortOrder": 0
       },
       {
         "id": "img-13-2",
-        "url": "/assets/projects/project-at-bot-toli-gc-gabtoli-hat-rh-road-niamotpur-naogaon-2.jpg",
-        "thumbUrl": "/assets/projects/project-at-bot-toli-gc-gabtoli-hat-rh-road-niamotpur-naogaon-2.jpg",
+        "url": "/assets/projects/project-at-bot-toli-gc-gabtoli-hat-rh-road-niamotpur-naogaon-2.webp",
+        "thumbUrl": "/assets/projects/project-at-bot-toli-gc-gabtoli-hat-rh-road-niamotpur-naogaon-2-thumb.webp",
+        "sizeKb": 71,
         "caption": "Project at Bot Toli GC, Gabtoli Hat, R&H Road, Niamotpur, Naogaon — Site Photo 2",
         "sortOrder": 1
       },
       {
         "id": "img-13-3",
-        "url": "/assets/projects/project-at-bot-toli-gc-gabtoli-hat-rh-road-niamotpur-naogaon-3.jpg",
-        "thumbUrl": "/assets/projects/project-at-bot-toli-gc-gabtoli-hat-rh-road-niamotpur-naogaon-3.jpg",
+        "url": "/assets/projects/project-at-bot-toli-gc-gabtoli-hat-rh-road-niamotpur-naogaon-3.webp",
+        "thumbUrl": "/assets/projects/project-at-bot-toli-gc-gabtoli-hat-rh-road-niamotpur-naogaon-3-thumb.webp",
+        "sizeKb": 79,
         "caption": "Project at Bot Toli GC, Gabtoli Hat, R&H Road, Niamotpur, Naogaon — Site Photo 3",
         "sortOrder": 2
       },
       {
         "id": "img-13-4",
-        "url": "/assets/projects/project-at-bot-toli-gc-gabtoli-hat-rh-road-niamotpur-naogaon-4.jpg",
-        "thumbUrl": "/assets/projects/project-at-bot-toli-gc-gabtoli-hat-rh-road-niamotpur-naogaon-4.jpg",
+        "url": "/assets/projects/project-at-bot-toli-gc-gabtoli-hat-rh-road-niamotpur-naogaon-4.webp",
+        "thumbUrl": "/assets/projects/project-at-bot-toli-gc-gabtoli-hat-rh-road-niamotpur-naogaon-4-thumb.webp",
+        "sizeKb": 78,
         "caption": "Project at Bot Toli GC, Gabtoli Hat, R&H Road, Niamotpur, Naogaon — Site Photo 4",
         "sortOrder": 3
       },
       {
         "id": "img-13-5",
-        "url": "/assets/projects/project-at-bot-toli-gc-gabtoli-hat-rh-road-niamotpur-naogaon-5.jpg",
-        "thumbUrl": "/assets/projects/project-at-bot-toli-gc-gabtoli-hat-rh-road-niamotpur-naogaon-5.jpg",
+        "url": "/assets/projects/project-at-bot-toli-gc-gabtoli-hat-rh-road-niamotpur-naogaon-5.webp",
+        "thumbUrl": "/assets/projects/project-at-bot-toli-gc-gabtoli-hat-rh-road-niamotpur-naogaon-5-thumb.webp",
+        "sizeKb": 81,
         "caption": "Project at Bot Toli GC, Gabtoli Hat, R&H Road, Niamotpur, Naogaon — Site Photo 5",
         "sortOrder": 4
       }
@@ -683,15 +729,17 @@ export const SEED_PROJECTS: Project[] = [
     "images": [
       {
         "id": "img-14-1",
-        "url": "/assets/projects/project-at-niyamotpur-lged-naogaon-1.jpg",
-        "thumbUrl": "/assets/projects/project-at-niyamotpur-lged-naogaon-1.jpg",
+        "url": "/assets/projects/project-at-niyamotpur-lged-naogaon-1.webp",
+        "thumbUrl": "/assets/projects/project-at-niyamotpur-lged-naogaon-1-thumb.webp",
+        "sizeKb": 112,
         "caption": "Project at Niyamotpur LGED, Naogaon — Site Photo 1",
         "sortOrder": 0
       },
       {
         "id": "img-14-2",
-        "url": "/assets/projects/project-at-niyamotpur-lged-naogaon-2.jpg",
-        "thumbUrl": "/assets/projects/project-at-niyamotpur-lged-naogaon-2.jpg",
+        "url": "/assets/projects/project-at-niyamotpur-lged-naogaon-2.webp",
+        "thumbUrl": "/assets/projects/project-at-niyamotpur-lged-naogaon-2-thumb.webp",
+        "sizeKb": 50,
         "caption": "Project at Niyamotpur LGED, Naogaon — Site Photo 2",
         "sortOrder": 1
       }
@@ -717,15 +765,17 @@ export const SEED_PROJECTS: Project[] = [
     "images": [
       {
         "id": "img-15-1",
-        "url": "/assets/projects/project-at-manda-naogaon-1.jpg",
-        "thumbUrl": "/assets/projects/project-at-manda-naogaon-1.jpg",
+        "url": "/assets/projects/project-at-manda-naogaon-1.webp",
+        "thumbUrl": "/assets/projects/project-at-manda-naogaon-1-thumb.webp",
+        "sizeKb": 102,
         "caption": "Project at Manda, Naogaon — Site Photo 1",
         "sortOrder": 0
       },
       {
         "id": "img-15-2",
-        "url": "/assets/projects/project-at-manda-naogaon-2.jpeg",
-        "thumbUrl": "/assets/projects/project-at-manda-naogaon-2.jpeg",
+        "url": "/assets/projects/project-at-manda-naogaon-2.webp",
+        "thumbUrl": "/assets/projects/project-at-manda-naogaon-2-thumb.webp",
+        "sizeKb": 310,
         "caption": "Project at Manda, Naogaon — Site Photo 2",
         "sortOrder": 1
       }

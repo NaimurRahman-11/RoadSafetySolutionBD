@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import { FileText, MessageCircle, Phone } from 'lucide-react';
+import { FileText, Phone } from 'lucide-react';
+import { WhatsAppIcon } from '../ui/WhatsAppIcon';
 import { useLanguage } from '../../context/LanguageContext';
 import { useSite } from '../../context/SiteContext';
 import { trackEvent } from '../../lib/analytics';
@@ -29,7 +30,7 @@ export function FloatingWhatsApp() {
         className="hidden sm:flex fixed bottom-6 right-6 z-40 items-center gap-2 rounded-full bg-[#25D366] hover:bg-[#1fbd5a] text-white shadow-xl shadow-emerald-900/30 px-4 py-3"
       >
         <span className="absolute inset-0 rounded-full bg-[#25D366] animate-pulse-ring -z-10" aria-hidden="true" />
-        <MessageCircle className="w-5 h-5 fill-current" />
+        <WhatsAppIcon className="w-5 h-5" />
         <span className="text-sm font-semibold">WhatsApp</span>
       </motion.a>
 
@@ -51,7 +52,7 @@ export function FloatingWhatsApp() {
             onClick={() => trackEvent('whatsapp_click', { location: 'mobile_dock' })}
             className="flex flex-col items-center justify-center gap-0.5 rounded-xl bg-[#25D366] active:bg-[#1fbd5a] text-white py-2 text-[11px] font-bold shadow-sm"
           >
-            <MessageCircle className="w-4 h-4 fill-current" />
+            <WhatsAppIcon className="w-4 h-4" />
             <span>{t.nav.whatsapp}</span>
           </a>
           <Link

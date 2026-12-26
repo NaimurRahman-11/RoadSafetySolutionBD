@@ -12,7 +12,7 @@ import type {
   SiteSettings,
 } from '../../types';
 
-const LS_PROJECTS = 'rss_demo_projects_v1';
+const LS_PROJECTS = 'rss_demo_projects_v2';
 const LS_INQUIRIES = 'rss_demo_inquiries_v1';
 const LS_SETTINGS = 'rss_demo_settings_v1';
 const LS_AUTH = 'rss_demo_auth_v1';
