@@ -9,3 +9,5 @@ Thumbs.db
 backend/api/config.local.php
 backend/uploads/projects/*
 !backend/uploads/projects/.gitkeep
+
+.vercel
