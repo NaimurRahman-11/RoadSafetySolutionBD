@@ -22,11 +22,11 @@ export const translations = {
       whatsapp: 'WhatsApp',
     },
     hero: {
-      badge: 'Trusted by RHD & LGED Contractors Across Bangladesh',
-      titleStart: 'Precision Marking for',
-      titleAccent: 'Safer Roads.',
+      badge: 'Trusted Road Marking BD Partner · RHD & LGED Standard',
+      titleStart: 'Thermoplastic',
+      titleAccent: 'Road Marking BD.',
       subtitle:
-        'Bangladesh’s dependable partner for high-durability, reflective Thermoplastic Road Marking, Pedestrian Crossings, and Traffic Sign Installation — built to survive monsoons and heavy traffic.',
+        'Bangladesh’s trusted Road Marking contractor delivering high-durability, reflective Thermoplastic Road Marking, Pedestrian Crossings, and Traffic Sign Installation — built to survive monsoons and heavy traffic.',
       ctaPrimary: 'Get a Free Estimate',
       ctaSecondary: 'Explore Our Projects',
       highlight1: 'High Night Reflectivity',
@@ -246,11 +246,11 @@ export const translations = {
       whatsapp: 'হোয়াটসঅ্যাপ',
     },
     hero: {
-      badge: 'বাংলাদেশজুড়ে RHD ও LGED প্রজেক্টে বিশ্বস্ত',
-      titleStart: 'নিরাপদ সড়কের জন্য',
-      titleAccent: 'নিখুঁত রোড মার্কিং।',
+      badge: 'RHD ও LGED মানদণ্ডে বিশ্বস্ত রোড মার্কিং ঠিকাদার',
+      titleStart: 'বাংলাদেশে সেরা',
+      titleAccent: 'থার্মোপ্লাস্টিক রোড মার্কিং।',
       subtitle:
-        'উচ্চ টেকসই ও রিফ্লেক্টিভ থার্মোপ্লাস্টিক রোড মার্কিং, জেব্রা ক্রসিং এবং ট্রাফিক সাইন স্থাপনে আপনার নির্ভরযোগ্য অংশীদার — বর্ষা ও অতিরিক্ত যানচাপ সহনীয়।',
+        'সড়ক ও মহাসড়কে রাস্তায় দাগ দেওয়ার কাজ, উচ্চ রিফ্লেক্টিভ থার্মোপ্লাস্টিক রোড মার্কিং, জেব্রা ক্রসিং, পার্কিং লাইন মার্কিং ও ট্রাফিক সাইন স্থাপনে আপনার বিশ্বস্ত ঠিকাদার — বর্ষা ও ভারী যানচাপ সহনীয়।',
       ctaPrimary: 'ফ্রি কোটেশন নিন',
       ctaSecondary: 'প্রজেক্টসমূহ দেখুন',
       highlight1: 'রাতের স্পষ্ট দৃশ্যমানতা',
