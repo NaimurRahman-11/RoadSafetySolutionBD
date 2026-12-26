@@ -27,11 +27,6 @@ Open `http://localhost:5173/admin` and click **One-Click Demo Admin Login** to t
 
 ## Stage 2 — Move to `srhostbd.com` (MySQL)
 
-1. Back up the existing WordPress `public_html/` and MySQL database in cPanel.
-2. Create a MySQL database/user in cPanel and import `backend/database/schema.sql`.
-3. Set `.env.production` with `VITE_STORAGE_MODE=api`, `VITE_API_BASE_URL=/api`, and `VITE_GA_MEASUREMENT_ID=G-XXXXXXXXXX`.
-4. Run `npm run build` and upload `dist/`, `backend/api/`, `backend/sitemap.php`, `public/.htaccess`, and `public/robots.txt` to `public_html/`.
-5. Keep DB credentials outside `public_html/` in `/home/<cpaneluser>/rss-config.php`.
-6. Submit `https://roadsafetysolutionbd.com/sitemap.xml` in Google Search Console.
+See the complete step-by-step cPanel deployment & SEO submission checklist in **[DEPLOYMENT-AND-SEO-GUIDE.md](./DEPLOYMENT-AND-SEO-GUIDE.md)** and the bilingual keyword research in **[SEO-STRATEGY-BD.md](./SEO-STRATEGY-BD.md)**.
 
 Developed by **10 cent Agency**.
