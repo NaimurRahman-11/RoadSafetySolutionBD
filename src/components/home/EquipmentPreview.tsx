@@ -1,0 +1,70 @@
+import { Link } from 'react-router-dom';
+import { ArrowRight, Check } from 'lucide-react';
+import { INITIAL_EQUIPMENTS } from '../../data/seedProjects';
+import { useLanguage } from '../../context/LanguageContext';
+
+export function EquipmentPreview() {
+  const { lang, t } = useLanguage();
+
+  return (
+    <section className="py-16 sm:py-20 bg-white">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-6 mb-10">
+          <div className="space-y-2.5 max-w-2xl">
+            <span className="text-xs font-bold uppercase tracking-wider text-brand-600">
+              {t.equipment.eyebrow}
+            </span>
+            <h2 className="text-3xl sm:text-4xl font-extrabold text-asphalt-900 tracking-tight">
+              {t.equipment.title}
+            </h2>
+            <p className="text-slate-600 text-sm sm:text-base">{t.equipment.subtitle}</p>
+          </div>
+          <Link
+            to="/equipments"
+            className="inline-flex items-center gap-2 text-sm font-semibold text-brand-700 hover:text-brand-800 whitespace-nowrap"
+          >
+            <span>{t.equipment.viewAll}</span>
+            <ArrowRight className="w-4 h-4" />
+          </Link>
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+          {INITIAL_EQUIPMENTS.map((eq) => (
+            <div
+              key={eq.id}
+              className="rounded-2xl border border-slate-200/80 overflow-hidden bg-slate-50/50 hover:shadow-lg transition-all"
+            >
+              <div className="aspect-[4/3] bg-slate-200 overflow-hidden">
+                <img
+                  src={eq.image}
+                  alt={lang === 'bn' ? eq.nameBn : eq.name}
+                  loading="lazy"
+                  className="w-full h-full object-cover hover:scale-105 transition-transform duration-500"
+                />
+              </div>
+              <div className="p-5">
+                <span className="text-[11px] font-bold uppercase tracking-wider text-brand-600">
+                  {lang === 'bn' ? eq.categoryBn : eq.category}
+                </span>
+                <h3 className="text-lg font-bold text-asphalt-900 mt-1">
+                  {lang === 'bn' ? eq.nameBn : eq.name}
+                </h3>
+                <p className="text-sm text-slate-600 mt-2 leading-relaxed">
+                  {lang === 'bn' ? eq.descriptionBn : eq.description}
+                </p>
+                <ul className="mt-4 space-y-1.5">
+                  {eq.specs.map((spec) => (
+                    <li key={spec} className="flex items-center gap-2 text-xs text-slate-700">
+                      <Check className="w-3.5 h-3.5 text-brand-600 shrink-0" />
+                      <span>{spec}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}

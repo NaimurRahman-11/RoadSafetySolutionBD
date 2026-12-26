@@ -1,0 +1,50 @@
+# Stage 2 Production .htaccess for srhostbd.com (LiteSpeed / Apache)
+# DO NOT upload this to Vercel — Vercel uses vercel.json instead.
+
+RewriteEngine On
+
+# Force HTTPS
+RewriteCond %{HTTPS} !=on
+RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+
+# Preserve SEO rankings for all 15 legacy WordPress project URLs
+Redirect 301 /about-us/ /about
+Redirect 301 /contact-us/ /contact
+Redirect 301 /project-at-sapahar-lged-naogaon/ /projects/project-at-sapahar-lged-naogaon
+Redirect 301 /project-at-dhunat-lged-bogura/ /projects/project-at-dhunat-lged-bogura
+Redirect 301 /road-marking-thermoplastic-project-at-atrai-naogaon/ /projects/road-marking-thermoplastic-project-at-atrai-naogaon
+Redirect 301 /road-marking-thermoplastic-project-at-tin-matha-bogra/ /projects/road-marking-thermoplastic-project-at-tin-matha-bogra
+Redirect 301 /kusumba-mosque-naogaon/ /projects/kusumba-mosque-naogaon
+Redirect 301 /project-at-dhunat-bogra/ /projects/project-at-dhunat-bogra
+Redirect 301 /project-at-sapahar-naogaon/ /projects/project-at-sapahar-naogaon
+Redirect 301 /project-at-sathmatha-bogra/ /projects/project-at-sathmatha-bogra
+Redirect 301 /project-at-tanore-lged-rajshahi/ /projects/project-at-tanore-lged-rajshahi
+Redirect 301 /project-at-rani-nagor-lged-naogaon/ /projects/project-at-rani-nagor-lged-naogaon
+Redirect 301 /project-in-front-of-brtc-market-bogura/ /projects/project-in-front-of-brtc-market-bogura
+Redirect 301 /project-at-atrai-lged-naogaon/ /projects/project-at-atrai-lged-naogaon
+Redirect 301 /project-at-bot-toli-gc-gabtoli-hat-rh-road-niamotpur-naogaon/ /projects/project-at-bot-toli-gc-gabtoli-hat-rh-road-niamotpur-naogaon
+Redirect 301 /project-at-niyamotpur-lged-naogaon/ /projects/project-at-niyamotpur-lged-naogaon
+Redirect 301 /project-at-manda-naogaon/ /projects/project-at-manda-naogaon
+
+# Dynamic XML sitemap generated live from MySQL
+RewriteRule ^sitemap\.xml$ sitemap.php [L]
+
+# Let existing files, API endpoints, and uploads serve directly
+RewriteCond %{REQUEST_FILENAME} -f [OR]
+RewriteCond %{REQUEST_FILENAME} -d
+RewriteRule ^ - [L]
+
+# Route project detail pages through SEO meta-tag shell for WhatsApp/FB/Google previews
+RewriteRule ^projects/([a-z0-9-]+)/?$ seo-shell.php?slug=$1 [L,QSA]
+
+# Fallback all other SPA routes to React index.html
+RewriteRule ^ index.html [L]
+
+# Security & caching
+<IfModule mod_headers.c>
+  Header set X-Content-Type-Options "nosniff"
+  Header set Referrer-Policy "strict-origin-when-cross-origin"
+  <FilesMatch "\.(js|css|webp|png|jpg|jpeg|svg|woff2)$">
+    Header set Cache-Control "public, max-age=31536000, immutable"
+  </FilesMatch>
+</IfModule>
