@@ -8,7 +8,7 @@
 
 | File / Folder | Purpose |
 | :--- | :--- |
-| **`deploy-cpanel.zip`** (or **`deploy-cpanel/`**) | Complete upload-ready website (`public_html/`): React production build (`VITE_STORAGE_MODE=api`), compressed WebP assets, PHP 8.x REST API (`/api/`), `sitemap.php`, `seo-shell.php`, `create-admin.php`, `.htaccess` (with all **15 WordPress `301` redirects** + gzip + caching), `robots.txt`, and `/uploads/projects/`. |
+| **`deploy-cpanel.zip`** (or **`deploy-cpanel/`**) | Complete upload-ready website (`9.04 MB`, **131 files**, Linux-safe `/` paths) for `public_html/`: React production build (`VITE_STORAGE_MODE=api`), compressed WebP assets, colorful project cards, `5.00 mm – 7.00 mm` specs, hidden `/admin` (with filters, sorting, pagination, toasts & delete confirmation modal), PHP 8.x REST API (`/api/`), `sitemap.php`, `seo-shell.php`, `create-admin.php`, `.htaccess` (all **15 WordPress `301` redirects** + gzip + caching), `robots.txt`, and `/uploads/projects/`. |
 | **`backend/database/schema.sql`** | Creates all MySQL tables (`admin_users`, `projects`, `project_images`, `inquiries`, `site_settings`) including all 3 phone numbers (`01710-400780`, `01814-464683`, `01611-248700`). |
 | **`backend/database/seed-projects.sql`** | Pre-loads all **15 existing real projects** + **50+ compressed WebP photos & thumbnails**. |
 | **`backend/rss-config.sample.php`** | Template for your secure DB config file placed **above** `public_html/`. |
@@ -86,7 +86,13 @@ return [
    - `https://roadsafetysolutionbd.com/sitemap.xml` → Live XML sitemap (auto-updates whenever you post from `/admin`!).
    - `https://roadsafetysolutionbd.com/robots.txt` → Points to `sitemap.xml`, blocks `/admin` & `/api/`.
    - `https://roadsafetysolutionbd.com/project-at-sapahar-lged-naogaon/` → Auto-redirects (`301`) to `/projects/project-at-sapahar-lged-naogaon`.
-   - Test uploading a large photo from `/admin` → confirm it compresses to WebP and immediately appears on `/` and `/gallery`!
+   - **60-Second Admin & MySQL Smoke Test:**
+     1. Log in at **`/admin`** (hidden from public navigation).
+     2. Create a test project with 2 large photos + pick cover photo → confirm WebP compression toast & live display.
+     3. Toggle **Bookmark ⭐** ON/OFF → verify the Homepage Featured Carousel updates immediately.
+     4. Test filters, sorting, and pagination (`6 / 10 / 20` per page).
+     5. Delete the test project via the **confirmation modal** → verify delete toast & clean removal.
+     6. Submit one test inquiry on **`/contact`** → verify it appears in **`/admin/inquiries`**.
 3. *(Recommended)* Pause/delete the temporary Vercel demo project (`road-safety-solution-bd`) after cutover so only your real domain is online.
 
 > **Note about Google Analytics (optional before rebuilding):**  
