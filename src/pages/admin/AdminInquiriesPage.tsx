@@ -1,7 +1,8 @@
 import { useCallback, useEffect, useState } from 'react';
 import { Phone, Trash2 } from 'lucide-react';
-import { WhatsAppIcon } from '../../components/ui/WhatsAppIcon';
+import { ConfirmDialog, ToastStack, type ToastItem } from '../../components/admin/AdminFeedback';
 import { AdminLayout } from '../../components/admin/AdminLayout';
+import { WhatsAppIcon } from '../../components/ui/WhatsAppIcon';
 import { useSite } from '../../context/SiteContext';
 import { dataService } from '../../lib/dataService';
 import type { Inquiry, InquiryStatus } from '../../types';
@@ -9,6 +10,17 @@ import type { Inquiry, InquiryStatus } from '../../types';
 export function AdminInquiriesPage() {
   const { dataVersion, notifyDataChanged } = useSite();
   const [items, setItems] = useState<Inquiry[]>([]);
+  const [deleteTarget, setDeleteTarget] = useState<Inquiry | null>(null);
+  const [deleting, setDeleting] = useState(false);
+  const [toasts, setToasts] = useState<ToastItem[]>([]);
+
+  const pushToast = useCallback((message: string, type: ToastItem['type'] = 'success') => {
+    const id = Date.now() + Math.random();
+    setToasts((prev) => [...prev.slice(-3), { id, message, type }]);
+    window.setTimeout(() => {
+      setToasts((prev) => prev.filter((t) => t.id !== id));
+    }, 3200);
+  }, []);
 
   const load = useCallback(async () => {
     setItems(await dataService.listInquiries());
@@ -22,19 +34,41 @@ export function AdminInquiriesPage() {
     await dataService.updateInquiryStatus(id, status);
     notifyDataChanged();
     await load();
+    pushToast(`Inquiry marked as "${status}".`, 'info');
   };
 
-  const handleDelete = async (id: string) => {
-    if (!window.confirm('Delete this inquiry?')) return;
-    await dataService.deleteInquiry(id);
-    notifyDataChanged();
-    await load();
+  const confirmDelete = async () => {
+    if (!deleteTarget) return;
+    setDeleting(true);
+    try {
+      await dataService.deleteInquiry(deleteTarget.id);
+      setDeleteTarget(null);
+      notifyDataChanged();
+      await load();
+      pushToast('Inquiry deleted.', 'success');
+    } finally {
+      setDeleting(false);
+    }
   };
 
   const unreadCount = items.filter((i) => i.status === 'new').length;
 
   return (
     <AdminLayout unreadInquiries={unreadCount}>
+      <ToastStack
+        toasts={toasts}
+        onDismiss={(id) => setToasts((prev) => prev.filter((t) => t.id !== id))}
+      />
+      <ConfirmDialog
+        open={Boolean(deleteTarget)}
+        title="Delete inquiry?"
+        message={`Remove the quote request from "${deleteTarget?.name || ''}"? This cannot be undone.`}
+        confirmLabel="Yes, Delete"
+        loading={deleting}
+        onCancel={() => setDeleteTarget(null)}
+        onConfirm={confirmDelete}
+      />
+
       <div className="space-y-5">
         <div>
           <h1 className="text-2xl font-extrabold text-asphalt-900">Quote & Contact Inquiries</h1>
@@ -77,7 +111,7 @@ export function AdminInquiriesPage() {
                   </select>
                   <button
                     type="button"
-                    onClick={() => handleDelete(inq.id)}
+                    onClick={() => setDeleteTarget(inq)}
                     aria-label="Delete inquiry"
                     className="p-1.5 rounded-lg hover:bg-red-50 text-red-600"
                   >

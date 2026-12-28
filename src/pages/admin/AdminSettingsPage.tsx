@@ -1,5 +1,6 @@
 import { useEffect, useState, type FormEvent } from 'react';
 import { CheckCircle2, Save } from 'lucide-react';
+import { ToastStack, type ToastItem } from '../../components/admin/AdminFeedback';
 import { AdminLayout } from '../../components/admin/AdminLayout';
 import { useSite } from '../../context/SiteContext';
 import { dataService } from '../../lib/dataService';
@@ -9,6 +10,7 @@ export function AdminSettingsPage() {
   const { settings, refreshSettings, notifyDataChanged } = useSite();
   const [form, setForm] = useState<SiteSettings>(settings);
   const [saved, setSaved] = useState(false);
+  const [toasts, setToasts] = useState<ToastItem[]>([]);
 
   useEffect(() => {
     setForm(settings);
@@ -20,7 +22,10 @@ export function AdminSettingsPage() {
     await refreshSettings();
     notifyDataChanged();
     setSaved(true);
+    const id = Date.now();
+    setToasts((prev) => [...prev, { id, message: 'Site settings saved successfully!', type: 'success' }]);
     setTimeout(() => setSaved(false), 2500);
+    setTimeout(() => setToasts((prev) => prev.filter((t) => t.id !== id)), 3200);
   };
 
   const setField = <K extends keyof SiteSettings>(key: K, val: SiteSettings[K]) => {
@@ -29,6 +34,10 @@ export function AdminSettingsPage() {
 
   return (
     <AdminLayout>
+      <ToastStack
+        toasts={toasts}
+        onDismiss={(id) => setToasts((prev) => prev.filter((t) => t.id !== id))}
+      />
       <div className="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 sm:p-8 space-y-6">
         <div>
           <h1 className="text-2xl font-extrabold text-asphalt-900">Site Settings</h1>
