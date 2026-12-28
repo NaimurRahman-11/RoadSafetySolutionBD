@@ -162,7 +162,11 @@ export function AdminDashboardPage() {
     () =>
       projects
         .filter((p) => p.isBookmarked)
-        .sort((a, b) => a.featuredOrder - b.featuredOrder),
+        .sort(
+          (a, b) =>
+            a.featuredOrder - b.featuredOrder ||
+            b.completedDate.localeCompare(a.completedDate)
+        ),
     [projects]
   );
 

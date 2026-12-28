@@ -37,7 +37,7 @@ export function ProjectsPage() {
 
   const filtered = useMemo(() => {
     const q = search.trim().toLowerCase();
-    return projects.filter((p) => {
+    const list = projects.filter((p) => {
       if (featuredOnly && !p.isBookmarked) return false;
       if (district !== 'ALL' && p.district !== district) return false;
       if (clientType !== 'ALL' && p.clientType !== clientType) return false;
@@ -54,6 +54,23 @@ export function ProjectsPage() {
       }
       return true;
     });
+
+    // Always display Featured (bookmarked) projects first in exact admin priority order
+    list.sort((a, b) => {
+      if (a.isBookmarked !== b.isBookmarked) return a.isBookmarked ? -1 : 1;
+      if (a.isBookmarked && b.isBookmarked) {
+        return (
+          a.featuredOrder - b.featuredOrder ||
+          b.completedDate.localeCompare(a.completedDate)
+        );
+      }
+      return (
+        b.completedDate.localeCompare(a.completedDate) ||
+        b.createdAt.localeCompare(a.createdAt)
+      );
+    });
+
+    return list;
   }, [projects, search, district, clientType, featuredOnly]);
 
   const hasFilters = Boolean(search || district !== 'ALL' || clientType !== 'ALL' || featuredOnly);

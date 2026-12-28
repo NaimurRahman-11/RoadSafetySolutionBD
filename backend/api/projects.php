@@ -134,8 +134,8 @@ if ($method === 'GET') {
     $sql = 'SELECT * FROM projects';
     if (!empty($where)) $sql .= ' WHERE ' . implode(' AND ', $where);
     $sql .= !empty($_GET['bookmarked'])
-        ? ' ORDER BY featured_order ASC, completed_date DESC'
-        : ' ORDER BY created_at DESC';
+        ? ' ORDER BY featured_order ASC, completed_date DESC, created_at DESC'
+        : ' ORDER BY is_bookmarked DESC, featured_order ASC, completed_date DESC, created_at DESC';
 
     $stmt = $pdo->prepare($sql);
     $stmt->execute($params);

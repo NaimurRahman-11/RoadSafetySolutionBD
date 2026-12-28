@@ -215,9 +215,26 @@ export const localStoreAdapter = {
     }
 
     if (filters.bookmarkedOnly) {
-      items.sort((a, b) => a.featuredOrder - b.featuredOrder || b.completedDate.localeCompare(a.completedDate));
+      items.sort(
+        (a, b) =>
+          a.featuredOrder - b.featuredOrder ||
+          b.completedDate.localeCompare(a.completedDate) ||
+          b.createdAt.localeCompare(a.createdAt)
+      );
     } else {
-      items.sort((a, b) => b.createdAt.localeCompare(a.createdAt));
+      items.sort((a, b) => {
+        if (a.isBookmarked !== b.isBookmarked) return a.isBookmarked ? -1 : 1;
+        if (a.isBookmarked && b.isBookmarked) {
+          return (
+            a.featuredOrder - b.featuredOrder ||
+            b.completedDate.localeCompare(a.completedDate)
+          );
+        }
+        return (
+          b.completedDate.localeCompare(a.completedDate) ||
+          b.createdAt.localeCompare(a.createdAt)
+        );
+      });
     }
 
     return Promise.all(items.map(hydrateProject));
