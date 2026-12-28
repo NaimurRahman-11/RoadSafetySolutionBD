@@ -92,9 +92,20 @@ export function Footer() {
                   <Phone className="w-4 h-4 text-brand-400 shrink-0" />
                   <span>{settings.phone}</span>
                 </a>
+                {(settings.secondaryPhones || []).map((num) => (
+                  <a
+                    key={num}
+                    href={`tel:+88${num.replace(/\D/g, '').replace(/^88/, '')}`}
+                    onClick={() => trackEvent('phone_click', { location: 'footer_card_secondary' })}
+                    className="flex items-center gap-2.5 text-slate-200 font-medium hover:text-signal-400 transition-colors"
+                  >
+                    <Phone className="w-4 h-4 text-brand-400/80 shrink-0" />
+                    <span>{num}</span>
+                  </a>
+                ))}
                 <a
                   href={`mailto:${settings.email}`}
-                  className="flex items-start gap-2.5 text-slate-300 hover:text-brand-300 transition-colors break-all"
+                  className="flex items-start gap-2.5 text-slate-300 hover:text-brand-300 transition-colors break-all pt-1"
                 >
                   <Mail className="w-4 h-4 text-brand-400 shrink-0 mt-0.5" />
                   <span>{settings.email}</span>

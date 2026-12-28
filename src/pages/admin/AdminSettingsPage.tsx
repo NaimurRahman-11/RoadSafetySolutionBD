@@ -57,6 +57,26 @@ export function AdminSettingsPage() {
                 className="w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm outline-none focus:border-brand-500"
               />
             </div>
+            <div className="sm:col-span-2">
+              <label className="block text-xs font-semibold text-slate-600 mb-1">
+                Additional Phone Numbers (comma separated)
+              </label>
+              <input
+                type="text"
+                value={(form.secondaryPhones || []).join(', ')}
+                onChange={(e) =>
+                  setField(
+                    'secondaryPhones',
+                    e.target.value
+                      .split(',')
+                      .map((s) => s.trim())
+                      .filter(Boolean)
+                  )
+                }
+                placeholder="01814-464683, 01611-248700"
+                className="w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm outline-none focus:border-brand-500"
+              />
+            </div>
             <div>
               <label className="block text-xs font-semibold text-slate-600 mb-1">WhatsApp Number (8801...)</label>
               <input

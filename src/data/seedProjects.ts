@@ -4,6 +4,7 @@ export const INITIAL_SETTINGS: SiteSettings = {
   companyName: 'Road Safety Solutions',
   phone: '01710-400780',
   phoneHref: '+8801710400780',
+  secondaryPhones: ['01814-464683', '01611-248700'],
   whatsappNumber: '8801710400780',
   email: 'roadsafetysolutions.milon@gmail.com',
   office1: 'Kashinathpur, Aminpur, Pabna',

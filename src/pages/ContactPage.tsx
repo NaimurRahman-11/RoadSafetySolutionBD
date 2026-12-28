@@ -205,19 +205,33 @@ export function ContactPage() {
           {/* Contact Info */}
           <div className="lg:col-span-5 space-y-5">
             <div className="bg-white rounded-3xl border border-slate-200/80 shadow-sm p-6 space-y-4">
-              <a
-                href={`tel:${settings.phoneHref}`}
-                onClick={() => trackEvent('phone_click', { location: 'contact_card' })}
-                className="flex items-center gap-3.5 p-3.5 rounded-2xl bg-slate-50 hover:bg-brand-50 transition-colors"
-              >
-                <div className="w-11 h-11 rounded-xl bg-brand-600 text-white flex items-center justify-center shrink-0">
-                  <Phone className="w-5 h-5" />
+              <div className="p-3.5 rounded-2xl bg-slate-50 space-y-2.5">
+                <div className="flex items-center gap-3.5">
+                  <div className="w-11 h-11 rounded-xl bg-brand-600 text-white flex items-center justify-center shrink-0">
+                    <Phone className="w-5 h-5" />
+                  </div>
+                  <div className="space-y-0.5">
+                    <p className="text-xs text-slate-500 font-medium">Direct Phone</p>
+                    <a
+                      href={`tel:${settings.phoneHref}`}
+                      onClick={() => trackEvent('phone_click', { location: 'contact_card' })}
+                      className="block text-base font-bold text-asphalt-900 hover:text-brand-700 transition-colors"
+                    >
+                      {settings.phone}
+                    </a>
+                    {(settings.secondaryPhones || []).map((num) => (
+                      <a
+                        key={num}
+                        href={`tel:+88${num.replace(/\D/g, '').replace(/^88/, '')}`}
+                        onClick={() => trackEvent('phone_click', { location: 'contact_card_secondary' })}
+                        className="block text-sm font-bold text-asphalt-800 hover:text-brand-700 transition-colors"
+                      >
+                        {num}
+                      </a>
+                    ))}
+                  </div>
                 </div>
-                <div>
-                  <p className="text-xs text-slate-500 font-medium">Direct Phone</p>
-                  <p className="text-base font-bold text-asphalt-900">{settings.phone}</p>
-                </div>
-              </a>
+              </div>
 
               <a
                 href={waUrl}

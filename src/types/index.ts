@@ -101,6 +101,7 @@ export interface SiteSettings {
   companyName: string;
   phone: string;
   phoneHref: string;
+  secondaryPhones?: string[];
   whatsappNumber: string;
   email: string;
   office1: string;

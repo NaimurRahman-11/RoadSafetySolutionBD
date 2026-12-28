@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
 import { AnimatePresence, motion } from 'framer-motion';
-import { Globe, Lock, Mail, Menu, Phone, X } from 'lucide-react';
+import { Globe, Mail, Menu, Phone, X } from 'lucide-react';
 import { WhatsAppIcon } from '../ui/WhatsAppIcon';
 import { useLanguage } from '../../context/LanguageContext';
 import { useSite } from '../../context/SiteContext';
@@ -96,14 +96,6 @@ export function Header() {
               <Globe className="w-3 h-3 text-signal-400" />
               <span>{lang === 'en' ? 'বাংলা' : 'EN'}</span>
             </motion.button>
-            <Link
-              to="/admin"
-              className="hidden sm:inline-flex items-center gap-1 text-slate-300 hover:text-white transition-colors"
-              title="Open Admin Panel"
-            >
-              <Lock className="w-3 h-3" />
-              <span>{t.nav.admin}</span>
-            </Link>
           </div>
         </div>
       </div>
@@ -212,27 +204,20 @@ export function Header() {
                   </motion.div>
                 ))}
               </div>
-              <div className="pt-4 mt-4 border-t border-slate-100 grid grid-cols-2 gap-2.5">
+              <div className="pt-4 mt-4 border-t border-slate-100 flex flex-col gap-2.5">
                 <Link
                   to="/contact"
-                  className="col-span-2 w-full text-center rounded-xl bg-brand-600 active:bg-brand-700 text-white px-4 py-3.5 text-sm font-bold shadow-sm"
+                  className="w-full text-center rounded-xl bg-brand-600 active:bg-brand-700 text-white px-4 py-3.5 text-sm font-bold shadow-sm"
                 >
                   {t.nav.getEstimate}
                 </Link>
                 <a
                   href={`tel:${settings.phoneHref}`}
-                  className="inline-flex items-center justify-center gap-1.5 rounded-xl border border-slate-200 text-slate-700 px-3 py-3 text-sm font-semibold active:bg-slate-50"
+                  className="w-full inline-flex items-center justify-center gap-2 rounded-xl border border-slate-200 text-slate-700 px-3 py-3 text-sm font-semibold active:bg-slate-50"
                 >
                   <Phone className="w-4 h-4 text-brand-600" />
-                  {t.nav.callUs}
+                  <span>{t.nav.callUs}: {settings.phone}</span>
                 </a>
-                <Link
-                  to="/admin"
-                  className="inline-flex items-center justify-center gap-1.5 rounded-xl border border-slate-200 text-slate-700 px-3 py-3 text-sm font-semibold active:bg-slate-50"
-                >
-                  <Lock className="w-4 h-4 text-slate-500" />
-                  {t.nav.admin}
-                </Link>
               </div>
             </motion.div>
           </>
