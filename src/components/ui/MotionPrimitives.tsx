@@ -1,8 +1,83 @@
-import { useEffect, useRef, useState, type ReactNode } from 'react';
+import {
+  createContext,
+  useContext,
+  useEffect,
+  useRef,
+  useState,
+  type ReactNode,
+} from 'react';
 import { motion, useInView, useScroll, useSpring } from 'framer-motion';
 
-const VIEWPORT = { once: true, amount: 0.12 as const };
 const EASE_OUT_EXPO: [number, number, number, number] = [0.22, 1, 0.36, 1];
+
+/**
+ * Bulletproof visibility hook:
+ * - Triggers immediately if element is inside OR already scrolled past the viewport
+ * - Uses IntersectionObserver with threshold: 0 and generous rootMargin
+ * - Listens to scroll/resize as backup so fast scrolling never skips cards
+ * - Always settles to visible even if IntersectionObserver fails
+ */
+function useAlwaysVisible(ref: React.RefObject<HTMLElement | null>): boolean {
+  const [visible, setVisible] = useState(false);
+
+  useEffect(() => {
+    if (visible) return;
+    const el = ref.current;
+    if (!el) return;
+
+    const revealIfReady = () => {
+      const rect = el.getBoundingClientRect();
+      const vh = window.innerHeight || document.documentElement.clientHeight || 800;
+      if (rect.top <= vh + 120) {
+        setVisible(true);
+        return true;
+      }
+      return false;
+    };
+
+    if (revealIfReady()) return;
+
+    let observer: IntersectionObserver | null = null;
+    if (typeof IntersectionObserver !== 'undefined') {
+      observer = new IntersectionObserver(
+        (entries) => {
+          if (entries.some((e) => e.isIntersecting || e.boundingClientRect.top <= window.innerHeight + 120)) {
+            setVisible(true);
+            observer?.disconnect();
+          }
+        },
+        { threshold: 0, rootMargin: '120px 0px 120px 0px' }
+      );
+      observer.observe(el);
+    }
+
+    const onScrollOrResize = () => {
+      if (revealIfReady()) {
+        observer?.disconnect();
+        window.removeEventListener('scroll', onScrollOrResize);
+        window.removeEventListener('resize', onScrollOrResize);
+      }
+    };
+
+    window.addEventListener('scroll', onScrollOrResize, { passive: true });
+    window.addEventListener('resize', onScrollOrResize, { passive: true });
+
+    // Safety fallback so content can never stay permanently invisible on any browser
+    const fallbackTimer = window.setTimeout(() => {
+      setVisible(true);
+      observer?.disconnect();
+    }, 1800);
+
+    return () => {
+      observer?.disconnect();
+      window.removeEventListener('scroll', onScrollOrResize);
+      window.removeEventListener('resize', onScrollOrResize);
+      window.clearTimeout(fallbackTimer);
+    };
+  }, [ref, visible]);
+
+  return visible;
+}
 
 export function ScrollProgressBar() {
   const { scrollYProgress } = useScroll();
@@ -33,9 +108,12 @@ export function ScrollReveal({
   children,
   className = '',
   delay = 0,
-  y = 22,
+  y = 20,
   direction = 'up',
 }: ScrollRevealProps) {
+  const ref = useRef<HTMLDivElement>(null);
+  const visible = useAlwaysVisible(ref);
+
   const offset = {
     up: { x: 0, y },
     down: { x: 0, y: -y },
@@ -46,10 +124,10 @@ export function ScrollReveal({
 
   return (
     <motion.div
+      ref={ref}
       initial={{ opacity: 0, x: offset.x, y: offset.y }}
-      whileInView={{ opacity: 1, x: 0, y: 0 }}
-      viewport={VIEWPORT}
-      transition={{ duration: 0.55, delay, ease: EASE_OUT_EXPO }}
+      animate={visible ? { opacity: 1, x: 0, y: 0 } : { opacity: 0, x: offset.x, y: offset.y }}
+      transition={{ duration: 0.5, delay: visible ? delay : 0, ease: EASE_OUT_EXPO }}
       className={className}
     >
       {children}
@@ -57,30 +135,37 @@ export function ScrollReveal({
   );
 }
 
+const StaggerContext = createContext<{ visible: boolean; register: () => number }>({
+  visible: true,
+  register: () => 0,
+});
+
 export function StaggerGrid({
   children,
   className = '',
-  stagger = 0.08,
+  stagger = 0.06,
 }: {
   children: ReactNode;
   className?: string;
   stagger?: number;
 }) {
+  const ref = useRef<HTMLDivElement>(null);
+  const visible = useAlwaysVisible(ref);
+  const counterRef = useRef(0);
+  counterRef.current = 0;
+
+  const register = () => {
+    const idx = counterRef.current;
+    counterRef.current += 1;
+    return Math.min(idx * stagger, 0.36);
+  };
+
   return (
-    <motion.div
-      initial="hidden"
-      whileInView="visible"
-      viewport={VIEWPORT}
-      variants={{
-        hidden: {},
-        visible: {
-          transition: { staggerChildren: stagger },
-        },
-      }}
-      className={className}
-    >
-      {children}
-    </motion.div>
+    <StaggerContext.Provider value={{ visible, register }}>
+      <div ref={ref} className={className}>
+        {children}
+      </div>
+    </StaggerContext.Provider>
   );
 }
 
@@ -91,16 +176,24 @@ export function StaggerItem({
   children: ReactNode;
   className?: string;
 }) {
+  const { visible, register } = useContext(StaggerContext);
+  const delayRef = useRef<number | null>(null);
+  if (delayRef.current === null) {
+    delayRef.current = register();
+  }
+
   return (
     <motion.div
-      variants={{
-        hidden: { opacity: 0, y: 20, scale: 0.98 },
-        visible: {
-          opacity: 1,
-          y: 0,
-          scale: 1,
-          transition: { duration: 0.48, ease: EASE_OUT_EXPO },
-        },
+      initial={{ opacity: 0, y: 18, scale: 0.985 }}
+      animate={
+        visible
+          ? { opacity: 1, y: 0, scale: 1 }
+          : { opacity: 0, y: 18, scale: 0.985 }
+      }
+      transition={{
+        duration: 0.45,
+        delay: visible ? (delayRef.current ?? 0) : 0,
+        ease: EASE_OUT_EXPO,
       }}
       className={className}
     >
@@ -111,7 +204,7 @@ export function StaggerItem({
 
 export function AnimatedCounter({ value }: { value: string }) {
   const ref = useRef<HTMLSpanElement>(null);
-  const inView = useInView(ref, { once: true, amount: 0.3 });
+  const inView = useInView(ref, { once: true, amount: 'some' });
   const [display, setDisplay] = useState(value);
 
   useEffect(() => {
@@ -123,13 +216,12 @@ export function AnimatedCounter({ value }: { value: string }) {
     }
     const target = Number(match[1]);
     const suffix = match[2] || '';
-    const duration = 1100;
+    const duration = 1000;
     const start = performance.now();
     let rafId = 0;
 
     const tick = (now: number) => {
       const progress = Math.min(1, (now - start) / duration);
-      // Ease out cubic
       const eased = 1 - Math.pow(1 - progress, 3);
       const current = Math.round(eased * target);
       setDisplay(`${current}${suffix}`);
@@ -148,9 +240,9 @@ export function AnimatedCounter({ value }: { value: string }) {
 export function PageTransition({ children }: { children: ReactNode }) {
   return (
     <motion.div
-      initial={{ opacity: 0, y: 10 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.32, ease: EASE_OUT_EXPO }}
+      initial={{ opacity: 0.01 }}
+      animate={{ opacity: 1 }}
+      transition={{ duration: 0.25, ease: EASE_OUT_EXPO }}
     >
       {children}
     </motion.div>
