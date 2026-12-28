@@ -271,11 +271,15 @@ if ($method === 'PATCH') {
     if ($action === 'bookmark') {
         $id = (int)($_GET['id'] ?? 0);
         if ($id <= 0) jsonError('Invalid id.', 400);
-        $pdo->prepare(
-            'UPDATE projects SET is_bookmarked = IF(is_bookmarked = 1, 0, 1), featured_order = IF(is_bookmarked = 0, 1, 99) WHERE id = ?'
-        )->execute([$id]);
+        $curStmt = $pdo->prepare('SELECT is_bookmarked FROM projects WHERE id = ? LIMIT 1');
+        $curStmt->execute([$id]);
+        $cur = $curStmt->fetchColumn();
+        if ($cur === false) jsonError('Project not found.', 404);
+        $nextBookmarked = ((int)$cur === 1) ? 0 : 1;
+        $nextOrder = $nextBookmarked === 1 ? 1 : 99;
+        $pdo->prepare('UPDATE projects SET is_bookmarked = ?, featured_order = ? WHERE id = ?')
+            ->execute([$nextBookmarked, $nextOrder, $id]);
         $row = $pdo->query("SELECT * FROM projects WHERE id = {$id}")->fetch();
-        if (!$row) jsonError('Project not found.', 404);
         $imgs = fetchImagesForProjects($pdo, [$id]);
         jsonResponse(formatProject($row, $imgs[$id] ?? []));
     }

@@ -18,7 +18,12 @@ export function AdminSettingsPage() {
 
   const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();
-    await dataService.updateSettings(form);
+    const digits = form.phone.replace(/\D/g, '').replace(/^88/, '');
+    const synced: SiteSettings = {
+      ...form,
+      phoneHref: digits ? `+88${digits}` : form.phoneHref,
+    };
+    await dataService.updateSettings(synced);
     await refreshSettings();
     notifyDataChanged();
     setSaved(true);

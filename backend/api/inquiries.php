@@ -18,7 +18,7 @@ if ($method === 'POST') {
     }
 
     $ins = $pdo->prepare(
-        'INSERT INTO inquiries (name, phone, email, service_type, message, status) VALUES (?, ?, ?, ?, ?, "new")'
+        "INSERT INTO inquiries (name, phone, email, service_type, message, status) VALUES (?, ?, ?, ?, ?, 'new')"
     );
     $ins->execute([$name, $phone, $email !== '' ? $email : null, $service, $message]);
     $id = (int)$pdo->lastInsertId();

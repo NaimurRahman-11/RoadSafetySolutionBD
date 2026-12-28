@@ -110,7 +110,20 @@ export const apiStoreAdapter = {
       await apiFetch('/images.php', { method: 'POST', body: fd });
     }
 
-    return (await this.getProjectById(created.id)) || created;
+    const refreshed = (await this.getProjectById(created.id)) || created;
+    if (
+      input.coverIndex !== undefined &&
+      input.coverIndex > 0 &&
+      refreshed.images[input.coverIndex]
+    ) {
+      const coverId = refreshed.images[input.coverIndex].id;
+      await apiFetch<Project>(`/projects.php?id=${encodeURIComponent(created.id)}`, {
+        method: 'PUT',
+        body: JSON.stringify({ coverImageId: coverId }),
+      });
+      refreshed.coverImageId = coverId;
+    }
+    return refreshed;
   },
 
   async updateProject(id: string, input: Partial<CreateProjectInput>): Promise<Project> {
