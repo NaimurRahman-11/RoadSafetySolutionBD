@@ -150,50 +150,54 @@ if ($method === 'GET') {
 // --- POST: create project ---
 if ($method === 'POST') {
     requireAdmin(true);
-    $b = readJsonBody();
-    $title = trim((string)($b['title'] ?? ''));
-    $desc = trim((string)($b['description'] ?? ''));
-    $location = trim((string)($b['location'] ?? ''));
-    if ($title === '' || $desc === '' || $location === '') {
-        jsonError('Title, location, and description are required.', 400);
+    try {
+        $b = readJsonBody();
+        $title = trim((string)($b['title'] ?? ''));
+        $desc = trim((string)($b['description'] ?? ''));
+        $location = trim((string)($b['location'] ?? ''));
+        if ($title === '' || $desc === '' || $location === '') {
+            jsonError('Title, location, and description are required.', 400);
+        }
+
+        $slug = slugify($title);
+        $chk = $pdo->prepare('SELECT COUNT(*) FROM projects WHERE slug = ?');
+        $chk->execute([$slug]);
+        if ((int)$chk->fetchColumn() > 0) {
+            $slug .= '-' . substr((string)time(), -4);
+        }
+
+        $isBookmarked = !empty($b['isBookmarked']) ? 1 : 0;
+        $summary = trim((string)($b['summary'] ?? ''));
+        if ($summary === '') {
+            $summary = safeSubstr($desc, 0, 162) . (safeStrlen($desc) > 162 ? '...' : '');
+        }
+
+        $stmt = $pdo->prepare(
+            'INSERT INTO projects (title, title_bn, slug, summary, description, location, district, client_type, service_type, completed_date, is_bookmarked, featured_order, status)
+             VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)'
+        );
+        $stmt->execute([
+            $title,
+            trim((string)($b['titleBn'] ?? '')) ?: null,
+            $slug,
+            $summary,
+            $desc,
+            $location,
+            (string)($b['district'] ?? 'Naogaon'),
+            (string)($b['clientType'] ?? 'LGED'),
+            (string)($b['serviceType'] ?? 'Thermoplastic Road Marking'),
+            (string)($b['completedDate'] ?? date('Y-m-d')),
+            $isBookmarked,
+            $isBookmarked ? 1 : 99,
+            (($b['status'] ?? 'published') === 'draft') ? 'draft' : 'published',
+        ]);
+
+        $newId = (int)$pdo->lastInsertId();
+        $row = $pdo->query("SELECT * FROM projects WHERE id = {$newId}")->fetch();
+        jsonResponse(formatProject($row, []), 201);
+    } catch (Throwable $e) {
+        jsonError('Server error creating project: ' . $e->getMessage(), 500);
     }
-
-    $slug = slugify($title);
-    $chk = $pdo->prepare('SELECT COUNT(*) FROM projects WHERE slug = ?');
-    $chk->execute([$slug]);
-    if ((int)$chk->fetchColumn() > 0) {
-        $slug .= '-' . substr((string)time(), -4);
-    }
-
-    $isBookmarked = !empty($b['isBookmarked']) ? 1 : 0;
-    $summary = trim((string)($b['summary'] ?? ''));
-    if ($summary === '') {
-        $summary = mb_substr($desc, 0, 162) . (mb_strlen($desc) > 162 ? '...' : '');
-    }
-
-    $stmt = $pdo->prepare(
-        'INSERT INTO projects (title, title_bn, slug, summary, description, location, district, client_type, service_type, completed_date, is_bookmarked, featured_order, status)
-         VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)'
-    );
-    $stmt->execute([
-        $title,
-        trim((string)($b['titleBn'] ?? '')) ?: null,
-        $slug,
-        $summary,
-        $desc,
-        $location,
-        (string)($b['district'] ?? 'Naogaon'),
-        (string)($b['clientType'] ?? 'LGED'),
-        (string)($b['serviceType'] ?? 'Thermoplastic Road Marking'),
-        (string)($b['completedDate'] ?? date('Y-m-d')),
-        $isBookmarked,
-        $isBookmarked ? 1 : 99,
-        (($b['status'] ?? 'published') === 'draft') ? 'draft' : 'published',
-    ]);
-
-    $newId = (int)$pdo->lastInsertId();
-    $row = $pdo->query("SELECT * FROM projects WHERE id = {$newId}")->fetch();
-    jsonResponse(formatProject($row, []), 201);
 }
 
 // --- PUT: update project & image order/removals ---
@@ -212,7 +216,7 @@ if ($method === 'PUT') {
     $desc = array_key_exists('description', $b) ? trim((string)$b['description']) : (string)$current['description'];
     $summary = array_key_exists('summary', $b)
         ? trim((string)$b['summary'])
-        : (mb_substr($desc, 0, 162) . (mb_strlen($desc) > 162 ? '...' : ''));
+        : (safeSubstr($desc, 0, 162) . (safeStrlen($desc) > 162 ? '...' : ''));
 
     $upd = $pdo->prepare(
         'UPDATE projects SET title=?, title_bn=?, summary=?, description=?, location=?, district=?, client_type=?, service_type=?, completed_date=?, is_bookmarked=?, status=? WHERE id=?'

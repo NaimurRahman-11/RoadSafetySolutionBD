@@ -439,7 +439,7 @@ export function PostComposer({ editingProject, onCancelEdit, onSave }: PostCompo
                     Drop project photos here or browse from phone/PC
                   </p>
                   <p className="text-xs text-slate-500">
-                    Auto-resized to max 1600px WebP + 640px thumbnail (typically 85–95% smaller!)
+                    Auto-resized to max 1400px WebP + 560px thumbnail (typically 85–95% smaller!)
                   </p>
                 </div>
               </div>

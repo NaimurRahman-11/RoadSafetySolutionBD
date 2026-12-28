@@ -85,3 +85,19 @@ function slugify(string $text): string {
     $slug = trim($slug, '-');
     return substr($slug !== '' ? $slug : 'project-' . time(), 0, 120);
 }
+
+/**
+ * UTF-8 safe strlen/substr that works even if PHP mbstring extension is disabled.
+ */
+function safeStrlen(string $text): int {
+    if (function_exists('mb_strlen')) return mb_strlen($text, 'UTF-8');
+    $chars = preg_split('//u', $text, -1, PREG_SPLIT_NO_EMPTY);
+    return is_array($chars) ? count($chars) : strlen($text);
+}
+
+function safeSubstr(string $text, int $start, int $length): string {
+    if (function_exists('mb_substr')) return mb_substr($text, $start, $length, 'UTF-8');
+    $chars = preg_split('//u', $text, -1, PREG_SPLIT_NO_EMPTY);
+    if (!is_array($chars)) return substr($text, $start, $length);
+    return implode('', array_slice($chars, $start, $length));
+}
