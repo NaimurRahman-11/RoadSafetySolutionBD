@@ -1,6 +1,6 @@
 import { CheckCircle2, ShieldCheck, Target } from 'lucide-react';
 import { CTABanner } from '../components/home/CTABanner';
-import { SEOHead } from '../components/layout/SEOHead';
+import { buildBreadcrumbSchema, SEOHead } from '../components/layout/SEOHead';
 import { useLanguage } from '../context/LanguageContext';
 
 export function AboutPage() {
@@ -8,7 +8,14 @@ export function AboutPage() {
 
   return (
     <>
-      <SEOHead title="About Us | Road Safety Solutions Bangladesh" />
+      <SEOHead
+        title="About Road Safety Solutions | Trusted Road Marking Contractor Bangladesh"
+        description="Learn about Road Safety Solutions — delivering high-durability 5.00 mm to 7.00 mm thermoplastic road marking and traffic sign supply across Bangladesh for RHD & LGED."
+        jsonLd={buildBreadcrumbSchema([
+          { name: 'Home', path: '/' },
+          { name: 'About Us', path: '/about' },
+        ])}
+      />
       <section className="bg-asphalt-900 text-white py-14 sm:py-16 relative overflow-hidden">
         <div className="absolute inset-0 asphalt-grid opacity-40" />
         <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-3">

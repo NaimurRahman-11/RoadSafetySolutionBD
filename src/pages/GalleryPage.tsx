@@ -2,7 +2,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { Maximize2, Star } from 'lucide-react';
 import { GalleryHighlightCarousel } from '../components/gallery/GalleryHighlightCarousel';
 import { LightboxModal } from '../components/gallery/LightboxModal';
-import { SEOHead } from '../components/layout/SEOHead';
+import { buildBreadcrumbSchema, SEOHead } from '../components/layout/SEOHead';
 import { useLanguage } from '../context/LanguageContext';
 import { useSite } from '../context/SiteContext';
 import { trackEvent } from '../lib/analytics';
@@ -57,7 +57,22 @@ export function GalleryPage() {
 
   return (
     <>
-      <SEOHead title="Gallery | Road Safety Solutions Bangladesh" />
+      <SEOHead
+        title="Road Marking Gallery BD | Thermoplastic Field Photos — Road Safety Solutions"
+        description="Browse real Thermoplastic Road Marking, zebra crossing, highway lane line, and traffic sign installation photos from RHD and LGED projects across Bangladesh."
+        jsonLd={[
+          buildBreadcrumbSchema([
+            { name: 'Home', path: '/' },
+            { name: 'Gallery', path: '/gallery' },
+          ]),
+          {
+            '@context': 'https://schema.org',
+            '@type': 'ImageGallery',
+            name: 'Road Safety Solutions — Road Marking BD Project Gallery',
+            description: 'Field photography of thermoplastic road marking and traffic signage projects in Bangladesh.',
+          },
+        ]}
+      />
 
       <section className="bg-asphalt-900 text-white py-14 sm:py-16 relative overflow-hidden">
         <div className="absolute inset-0 asphalt-grid opacity-40" />

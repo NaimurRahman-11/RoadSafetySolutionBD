@@ -1,7 +1,7 @@
 import { Check } from 'lucide-react';
 import { INITIAL_EQUIPMENTS } from '../data/seedProjects';
 import { CTABanner } from '../components/home/CTABanner';
-import { SEOHead } from '../components/layout/SEOHead';
+import { buildBreadcrumbSchema, SEOHead } from '../components/layout/SEOHead';
 import { useLanguage } from '../context/LanguageContext';
 
 export function EquipmentsPage() {
@@ -9,7 +9,14 @@ export function EquipmentsPage() {
 
   return (
     <>
-      <SEOHead title="Equipments | Road Safety Solutions Bangladesh" />
+      <SEOHead
+        title="Road Marking Equipments & Machines BD | Hot-Melt Kettle & Applicator"
+        description="Self-owned thermoplastic road marking machines, single-cylinder hot-melt kettles, and cordless blowers for crisp 5.00 mm to 7.00 mm highway marking in Bangladesh."
+        jsonLd={buildBreadcrumbSchema([
+          { name: 'Home', path: '/' },
+          { name: 'Equipments', path: '/equipments' },
+        ])}
+      />
       <section className="bg-asphalt-900 text-white py-14 sm:py-16 relative overflow-hidden">
         <div className="absolute inset-0 asphalt-grid opacity-40" />
         <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-3">

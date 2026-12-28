@@ -59,7 +59,7 @@ export const translations = {
         },
         {
           title: 'Spec-Compliant Finish',
-          desc: 'Clean edge lines, crisp arrows, proper thickness, and regulatory signage that pass inspection on the first go.',
+          desc: 'Clean edge lines, crisp arrows, 5.00 mm to 7.00 mm thickness, and regulatory signage that pass inspection on the first go.',
         },
       ],
     },
@@ -283,7 +283,7 @@ export const translations = {
         },
         {
           title: 'স্পেসিফিকেশন সম্মত ফিনিশিং',
-          desc: 'পরিচ্ছন্ন লাইন, সঠিক পুরুত্ব ও মানসম্মত ট্রাফিক সাইন যা প্রথমবারেই পরিদর্শনে উত্তীর্ণ হয়।',
+          desc: 'পরিচ্ছন্ন লাইন, ৫.০০ মিমি থেকে ৭.০০ মিমি সঠিক পুরুত্ব ও মানসম্মত ট্রাফিক সাইন যা প্রথমবারেই পরিদর্শনে উত্তীর্ণ হয়।',
         },
       ],
     },

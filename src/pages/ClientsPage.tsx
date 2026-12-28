@@ -1,6 +1,6 @@
 import { TestimonialsSlider } from '../components/home/TestimonialsSlider';
 import { CTABanner } from '../components/home/CTABanner';
-import { SEOHead } from '../components/layout/SEOHead';
+import { buildBreadcrumbSchema, SEOHead } from '../components/layout/SEOHead';
 import { useLanguage } from '../context/LanguageContext';
 
 export function ClientsPage() {
@@ -8,7 +8,14 @@ export function ClientsPage() {
 
   return (
     <>
-      <SEOHead title="Our Clients | Road Safety Solutions Bangladesh" />
+      <SEOHead
+        title="Clients & Partners | RHD & LGED Road Marking BD — Road Safety Solutions"
+        description="Trusted by Roads and Highways Department (RHD), Local Government Engineering Department (LGED), municipalities, and private clients across Bangladesh."
+        jsonLd={buildBreadcrumbSchema([
+          { name: 'Home', path: '/' },
+          { name: 'Clients', path: '/clients' },
+        ])}
+      />
       <section className="bg-asphalt-900 text-white py-14 sm:py-16 relative overflow-hidden">
         <div className="absolute inset-0 asphalt-grid opacity-40" />
         <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-3">

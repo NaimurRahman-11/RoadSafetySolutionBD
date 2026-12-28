@@ -1,7 +1,7 @@
 import { useState, type FormEvent } from 'react';
 import { CheckCircle2, Mail, MapPin, Phone, Send } from 'lucide-react';
 import { WhatsAppIcon } from '../components/ui/WhatsAppIcon';
-import { SEOHead } from '../components/layout/SEOHead';
+import { buildBreadcrumbSchema, SEOHead } from '../components/layout/SEOHead';
 import { useLanguage } from '../context/LanguageContext';
 import { useSite } from '../context/SiteContext';
 import { trackEvent } from '../lib/analytics';
@@ -58,7 +58,14 @@ export function ContactPage() {
 
   return (
     <>
-      <SEOHead title="Contact Us | Road Safety Solutions Bangladesh" />
+      <SEOHead
+        title="Contact & Free Quote | Road Marking BD — Call 01710-400780"
+        description="Request a free thermoplastic road marking quotation or site visit in Bangladesh. Offices in Pabna & Naogaon. Call or WhatsApp 01710-400780."
+        jsonLd={buildBreadcrumbSchema([
+          { name: 'Home', path: '/' },
+          { name: 'Contact Us', path: '/contact' },
+        ])}
+      />
 
       <section className="bg-asphalt-900 text-white py-14 sm:py-16 relative overflow-hidden">
         <div className="absolute inset-0 asphalt-grid opacity-40" />

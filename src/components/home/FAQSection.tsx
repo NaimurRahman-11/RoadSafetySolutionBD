@@ -13,7 +13,7 @@ const FAQ_DATA = {
     items: [
       {
         q: 'What is the price of thermoplastic road marking in Bangladesh?',
-        a: 'Thermoplastic road marking cost in Bangladesh depends on line thickness (typically 1.5mm to 2.5mm), total square feet (sft) or running feet (rft), road surface condition, glass-bead reflectivity grade, and site distance. Call or WhatsApp 01710-400780 for a fast site assessment and BOQ estimate.',
+        a: 'Thermoplastic road marking cost in Bangladesh depends on line thickness (5.00 mm to 7.00 mm), total square feet (sft) or running feet (rft), road surface condition, glass-bead reflectivity grade, and site distance. Call or WhatsApp 01710-400780 for a fast site assessment and BOQ estimate.',
       },
       {
         q: 'Why choose thermoplastic road marking over ordinary cold road paint?',
@@ -41,7 +41,7 @@ const FAQ_DATA = {
     items: [
       {
         q: 'বাংলাদেশে থার্মোপ্লাস্টিক রোড মার্কিং খরচ কত?',
-        a: 'থার্মোপ্লাস্টিক রোড মার্কিংয়ের খরচ কাজের পরিমাণ (বর্গফুট বা রানিং ফিট), পুরুত্ব (সাধারণত ১.৫ মিমি থেকে ২.৫ মিমি), রাস্তার অবস্থা, গ্লাস-বিডসের মান এবং সাইটের অবস্থানের ওপর নির্ভর করে। সঠিক কোটেশনের জন্য 01710-400780 নম্বরে কল বা হোয়াটসঅ্যাপ করুন।',
+        a: 'থার্মোপ্লাস্টিক রোড মার্কিংয়ের খরচ কাজের পরিমাণ (বর্গফুট বা রানিং ফিট), পুরুত্ব (৫.০০ মিমি থেকে ৭.০০ মিমি), রাস্তার অবস্থা, গ্লাস-বিডসের মান এবং সাইটের অবস্থানের ওপর নির্ভর করে। সঠিক কোটেশনের জন্য 01710-400780 নম্বরে কল বা হোয়াটসঅ্যাপ করুন।',
       },
       {
         q: 'সাধারণ পেইন্টের চেয়ে থার্মোপ্লাস্টিক রোড মার্কিং ভালো কেন?',

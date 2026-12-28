@@ -1,6 +1,7 @@
 import { useState, type FormEvent } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { ArrowLeft, Lock, Sparkles } from 'lucide-react';
+import { SEOHead } from '../../components/layout/SEOHead';
 import { dataService, isDemoMode } from '../../lib/dataService';
 
 export function AdminLoginPage() {
@@ -30,6 +31,7 @@ export function AdminLoginPage() {
 
   return (
     <div className="min-h-[100dvh] bg-asphalt-950 flex flex-col items-center justify-center p-4 safe-pt safe-pb relative overflow-hidden">
+      <SEOHead title="Admin Login | Road Safety Solutions" noindex />
       <div className="absolute inset-0 asphalt-grid opacity-40" />
       <div className="relative w-full max-w-md bg-white rounded-3xl shadow-2xl p-7 sm:p-9 space-y-6">
         <div className="text-center space-y-2">

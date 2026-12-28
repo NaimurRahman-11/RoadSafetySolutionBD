@@ -40,6 +40,22 @@ RewriteRule ^projects/([a-z0-9-]+)/?$ seo-shell.php?slug=$1 [L,QSA]
 # Fallback all other SPA routes to React index.html
 RewriteRule ^ index.html [L]
 
+# Gzip / Deflate compression for fast Core Web Vitals
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/plain text/xml text/css application/javascript application/json application/xml image/svg+xml
+</IfModule>
+
+# Browser caching
+<IfModule mod_expires.c>
+  ExpiresActive On
+  ExpiresByType image/webp "access plus 1 year"
+  ExpiresByType image/png "access plus 1 year"
+  ExpiresByType image/jpeg "access plus 1 year"
+  ExpiresByType text/css "access plus 1 year"
+  ExpiresByType application/javascript "access plus 1 year"
+  ExpiresByType font/woff2 "access plus 1 year"
+</IfModule>
+
 # Security & caching
 <IfModule mod_headers.c>
   Header set X-Content-Type-Options "nosniff"

@@ -13,7 +13,7 @@ import {
 import { WhatsAppIcon } from '../components/ui/WhatsAppIcon';
 import { LightboxModal } from '../components/gallery/LightboxModal';
 import { ProjectCard } from '../components/projects/ProjectCard';
-import { SEOHead } from '../components/layout/SEOHead';
+import { buildBreadcrumbSchema, SEOHead } from '../components/layout/SEOHead';
 import { useLanguage } from '../context/LanguageContext';
 import { useSite } from '../context/SiteContext';
 import { trackEvent } from '../lib/analytics';
@@ -94,7 +94,29 @@ export function ProjectDetailPage() {
 
   return (
     <>
-      <SEOHead title={`${project.title} | Road Safety Solutions`} description={project.summary} />
+      <SEOHead
+        title={`${project.title} | Thermoplastic Road Marking — Road Marking BD`}
+        description={`${project.summary} (5.00 mm to 7.00 mm reflective thermoplastic road marking in ${project.district}, Bangladesh.)`}
+        image={activeImg?.url}
+        type="article"
+        jsonLd={[
+          buildBreadcrumbSchema([
+            { name: 'Home', path: '/' },
+            { name: 'Projects', path: '/projects' },
+            { name: project.title, path: `/projects/${project.slug}` },
+          ]),
+          {
+            '@context': 'https://schema.org',
+            '@type': 'CreativeWork',
+            name: project.title,
+            description: project.summary,
+            datePublished: project.completedDate,
+            image: activeImg?.url,
+            creator: { '@type': 'Organization', name: 'Road Safety Solutions' },
+            locationCreated: { '@type': 'Place', name: `${project.location}, ${project.district}, Bangladesh` },
+          },
+        ]}
+      />
 
       <div className="bg-slate-50 py-10 sm:py-14">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -142,7 +164,13 @@ export function ProjectDetailPage() {
                           : 'border-transparent opacity-75 hover:opacity-100'
                       }`}
                     >
-                      <img src={im.thumbUrl || im.url} alt="" className="w-full h-full object-cover" />
+                      <img
+                        src={im.thumbUrl || im.url}
+                        alt={im.caption || `${project.title} — photo ${idx + 1}`}
+                        loading="lazy"
+                        decoding="async"
+                        className="w-full h-full object-cover"
+                      />
                     </button>
                   ))}
                 </div>

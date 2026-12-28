@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import { Search, Star, X } from 'lucide-react';
 import { ProjectCard } from '../components/projects/ProjectCard';
-import { SEOHead } from '../components/layout/SEOHead';
+import { buildBreadcrumbSchema, SEOHead } from '../components/layout/SEOHead';
 import { useLanguage } from '../context/LanguageContext';
 import { useSite } from '../context/SiteContext';
 import { dataService } from '../lib/dataService';
@@ -67,7 +67,14 @@ export function ProjectsPage() {
 
   return (
     <>
-      <SEOHead title="Projects | Road Safety Solutions Bangladesh" />
+      <SEOHead
+        title="Road Marking Projects BD | Completed Thermoplastic Projects — Road Safety Solutions"
+        description="Explore completed Thermoplastic Road Marking projects across Naogaon, Bogura, Rajshahi, Pabna, and Bangladesh for RHD, LGED, and municipalities (5.00 mm to 7.00 mm durability)."
+        jsonLd={buildBreadcrumbSchema([
+          { name: 'Home', path: '/' },
+          { name: 'Projects', path: '/projects' },
+        ])}
+      />
 
       <section className="bg-asphalt-900 text-white py-14 sm:py-16 relative overflow-hidden">
         <div className="absolute inset-0 asphalt-grid opacity-40" />
