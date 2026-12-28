@@ -114,9 +114,28 @@ export const apiStoreAdapter = {
   },
 
   async updateProject(id: string, input: Partial<CreateProjectInput>): Promise<Project> {
+    const keepImages = input.images
+      ? input.images
+          .filter((im) => im.existingId)
+          .map((im) => ({ id: im.existingId, caption: im.caption || '' }))
+      : undefined;
+
     await apiFetch<Project>(`/projects.php?id=${encodeURIComponent(id)}`, {
       method: 'PUT',
-      body: JSON.stringify(input),
+      body: JSON.stringify({
+        title: input.title,
+        titleBn: input.titleBn,
+        summary: input.summary,
+        description: input.description,
+        location: input.location,
+        district: input.district,
+        clientType: input.clientType,
+        serviceType: input.serviceType,
+        completedDate: input.completedDate,
+        isBookmarked: input.isBookmarked,
+        status: input.status,
+        keepImages,
+      }),
     });
 
     if (input.images) {
@@ -128,9 +147,6 @@ export const apiStoreAdapter = {
           if (im.fullBlob) fd.append(`full_${idx}`, im.fullBlob, `photo_${idx}.webp`);
           if (im.thumbBlob) fd.append(`thumb_${idx}`, im.thumbBlob, `thumb_${idx}.webp`);
           fd.append(`caption_${idx}`, im.caption || '');
-          fd.append(`width_${idx}`, String(im.width || 0));
-          fd.append(`height_${idx}`, String(im.height || 0));
-          fd.append(`size_kb_${idx}`, String(im.sizeKb || 0));
         });
         await apiFetch('/images.php', { method: 'POST', body: fd });
       }
@@ -138,6 +154,16 @@ export const apiStoreAdapter = {
 
     const refreshed = await this.getProjectById(id);
     if (!refreshed) throw new Error('Failed to load updated project');
+
+    if (input.coverIndex !== undefined && refreshed.images[input.coverIndex]) {
+      const coverId = refreshed.images[input.coverIndex].id;
+      await apiFetch<Project>(`/projects.php?id=${encodeURIComponent(id)}`, {
+        method: 'PUT',
+        body: JSON.stringify({ coverImageId: coverId }),
+      });
+      refreshed.coverImageId = coverId;
+    }
+
     return refreshed;
   },
 

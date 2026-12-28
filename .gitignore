@@ -11,3 +11,5 @@ backend/uploads/projects/*
 !backend/uploads/projects/.gitkeep
 
 .vercel
+deploy-cpanel
+deploy-cpanel.zip

@@ -48,27 +48,27 @@ export function formatBytes(kb: number): string {
 }
 
 /**
- * Dual-size browser-side compression:
- * - Full image: max 1600px, quality ~0.80 (~100-220 KB WebP)
- * - Thumbnail: max 640px, quality ~0.75 (~25-55 KB WebP)
- * Slashes 4-8 MB phone photos before upload/local storage.
+ * Dual-size browser-side compression (Layer 1 of 2; server PHP GD also re-encodes):
+ * - Full image: max 1400px, WebP quality ~0.78 (~70-180 KB)
+ * - Thumbnail: max 560px, WebP quality ~0.72 (~18-45 KB)
+ * Slashes 4-10 MB phone photos BEFORE upload for fast 4G uploads & Core Web Vitals.
  */
 export async function compressProjectImage(file: File): Promise<CompressedImageResult> {
   const originalSizeKb = Math.max(1, file.size / 1024);
   const fileType = supportsWebP() ? 'image/webp' : 'image/jpeg';
 
   const fullBlob = await imageCompression(file, {
-    maxWidthOrHeight: 1600,
-    maxSizeMB: 0.35,
-    initialQuality: 0.8,
+    maxWidthOrHeight: 1400,
+    maxSizeMB: 0.25,
+    initialQuality: 0.78,
     useWebWorker: true,
     fileType,
   });
 
   const thumbBlob = await imageCompression(file, {
-    maxWidthOrHeight: 640,
-    maxSizeMB: 0.08,
-    initialQuality: 0.75,
+    maxWidthOrHeight: 560,
+    maxSizeMB: 0.06,
+    initialQuality: 0.72,
     useWebWorker: true,
     fileType,
   });
