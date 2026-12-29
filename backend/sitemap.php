@@ -7,7 +7,13 @@ declare(strict_types=1);
 header('Content-Type: application/xml; charset=utf-8');
 
 $configFile = dirname(__DIR__) . '/rss-config.php';
-$siteUrl = 'https://roadsafetysolutionbd.com';
+$host = $_SERVER['HTTP_HOST'] ?? 'roadsafetysolutionbd.com';
+// Sanitize host and allow only our own domain (www or non-www)
+$allowedHosts = ['roadsafetysolutionbd.com', 'www.roadsafetysolutionbd.com'];
+if (!in_array(strtolower($host), $allowedHosts, true)) {
+    $host = 'roadsafetysolutionbd.com';
+}
+$siteUrl = 'https://' . strtolower($host);
 $staticRoutes = ['/', '/projects', '/gallery', '/equipments', '/about', '/clients', '/contact'];
 
 echo '<?xml version="1.0" encoding="UTF-8"?>' . "\n";
@@ -22,25 +28,29 @@ foreach ($staticRoutes as $route) {
 }
 
 if (file_exists($configFile)) {
-    $cfg = require $configFile;
-    $pdo = new PDO(
-        "mysql:host={$cfg['db_host']};dbname={$cfg['db_name']};charset=utf8mb4",
-        $cfg['db_user'],
-        $cfg['db_pass'],
-        [PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION]
-    );
-    $stmt = $pdo->query("SELECT id, slug, updated_at FROM projects WHERE status = 'published' ORDER BY updated_at DESC");
-    $imgStmt = $pdo->prepare("SELECT file_path FROM project_images WHERE project_id = ? ORDER BY sort_order ASC");
+    try {
+        $cfg = require $configFile;
+        $pdo = new PDO(
+            "mysql:host={$cfg['db_host']};dbname={$cfg['db_name']};charset=utf8mb4",
+            $cfg['db_user'],
+            $cfg['db_pass'],
+            [PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION]
+        );
+        $stmt = $pdo->query("SELECT id, slug, updated_at FROM projects WHERE status = 'published' ORDER BY updated_at DESC");
+        $imgStmt = $pdo->prepare("SELECT file_path FROM project_images WHERE project_id = ? ORDER BY sort_order ASC");
 
-    while ($row = $stmt->fetch(PDO::FETCH_ASSOC)) {
-        echo "  <url>\n";
-        echo "    <loc>" . htmlspecialchars($siteUrl . '/projects/' . $row['slug'], ENT_XML1) . "</loc>\n";
-        echo "    <lastmod>" . substr((string)$row['updated_at'], 0, 10) . "</lastmod>\n";
-        $imgStmt->execute([$row['id']]);
-        foreach ($imgStmt->fetchAll(PDO::FETCH_COLUMN) as $imgPath) {
-            echo "    <image:image><image:loc>" . htmlspecialchars($siteUrl . $imgPath, ENT_XML1) . "</image:loc></image:image>\n";
+        while ($row = $stmt->fetch(PDO::FETCH_ASSOC)) {
+            echo "  <url>\n";
+            echo "    <loc>" . htmlspecialchars($siteUrl . '/projects/' . $row['slug'], ENT_XML1) . "</loc>\n";
+            echo "    <lastmod>" . substr((string)$row['updated_at'], 0, 10) . "</lastmod>\n";
+            $imgStmt->execute([$row['id']]);
+            foreach ($imgStmt->fetchAll(PDO::FETCH_COLUMN) as $imgPath) {
+                echo "    <image:image><image:loc>" . htmlspecialchars($siteUrl . $imgPath, ENT_XML1) . "</image:loc></image:image>\n";
+            }
+            echo "  </url>\n";
         }
-        echo "  </url>\n";
+    } catch (Throwable $e) {
+        // Keep static routes valid XML even if DB is temporarily unreachable
     }
 }
 
