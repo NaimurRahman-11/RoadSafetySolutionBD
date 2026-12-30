@@ -137,7 +137,14 @@ export function Footer() {
           <p className="text-center sm:text-left">
             © {year} <span className="text-white font-medium">{settings.companyName}</span>. {t.footer.rights}{' '}
             | {t.footer.developedBy}{' '}
-            <span className="text-brand-400 font-medium">{t.footer.agency}</span>
+            <a
+              href="https://www.10centagency.com/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-brand-400 hover:text-brand-300 underline-offset-2 hover:underline font-medium transition-colors"
+            >
+              {t.footer.agency}
+            </a>
           </p>
           <div className="flex items-center gap-5">
             <Link to="/privacy-policy" className="hover:text-white transition-colors">
