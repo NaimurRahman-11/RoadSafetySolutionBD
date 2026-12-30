@@ -21,6 +21,7 @@ import { LegalPage } from './pages/LegalPage';
 import { NotFoundPage } from './pages/NotFoundPage';
 import { AdminLoginPage } from './pages/admin/AdminLoginPage';
 import { AdminDashboardPage } from './pages/admin/AdminDashboardPage';
+import { AdminEquipmentsPage } from './pages/admin/AdminEquipmentsPage';
 import { AdminInquiriesPage } from './pages/admin/AdminInquiriesPage';
 import { AdminSettingsPage } from './pages/admin/AdminSettingsPage';
 
@@ -101,6 +102,7 @@ export function App() {
               {/* Admin Panel */}
               <Route path="/admin/login" element={<AdminLoginPage />} />
               <Route path="/admin" element={<ProtectedRoute><AdminDashboardPage /></ProtectedRoute>} />
+              <Route path="/admin/equipments" element={<ProtectedRoute><AdminEquipmentsPage /></ProtectedRoute>} />
               <Route path="/admin/inquiries" element={<ProtectedRoute><AdminInquiriesPage /></ProtectedRoute>} />
               <Route path="/admin/settings" element={<ProtectedRoute><AdminSettingsPage /></ProtectedRoute>} />
 

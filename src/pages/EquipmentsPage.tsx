@@ -1,11 +1,32 @@
+import { useEffect, useState } from 'react';
 import { Check } from 'lucide-react';
 import { INITIAL_EQUIPMENTS } from '../data/seedProjects';
 import { CTABanner } from '../components/home/CTABanner';
 import { buildBreadcrumbSchema, SEOHead } from '../components/layout/SEOHead';
 import { useLanguage } from '../context/LanguageContext';
+import { useSite } from '../context/SiteContext';
+import { dataService } from '../lib/dataService';
+import type { EquipmentItem } from '../types';
 
 export function EquipmentsPage() {
   const { lang, t } = useLanguage();
+  const { dataVersion } = useSite();
+  const [items, setItems] = useState<EquipmentItem[]>(INITIAL_EQUIPMENTS);
+
+  useEffect(() => {
+    let active = true;
+    dataService
+      .listEquipments()
+      .then((list) => {
+        if (active) setItems(list);
+      })
+      .catch(() => {
+        // keep default fallback
+      });
+    return () => {
+      active = false;
+    };
+  }, [dataVersion]);
 
   return (
     <>
@@ -32,7 +53,7 @@ export function EquipmentsPage() {
 
       <section className="py-14 bg-slate-50">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
-          {INITIAL_EQUIPMENTS.map((eq, idx) => (
+          {items.map((eq, idx) => (
             <div
               key={eq.id}
               className="grid grid-cols-1 lg:grid-cols-12 gap-8 bg-white rounded-3xl border border-slate-200/80 shadow-sm overflow-hidden items-center"

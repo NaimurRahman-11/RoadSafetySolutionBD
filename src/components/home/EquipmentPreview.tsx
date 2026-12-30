@@ -1,11 +1,32 @@
+import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight, Check } from 'lucide-react';
 import { ScrollReveal, StaggerGrid, StaggerItem } from '../ui/MotionPrimitives';
 import { INITIAL_EQUIPMENTS } from '../../data/seedProjects';
 import { useLanguage } from '../../context/LanguageContext';
+import { useSite } from '../../context/SiteContext';
+import { dataService } from '../../lib/dataService';
+import type { EquipmentItem } from '../../types';
 
 export function EquipmentPreview() {
   const { lang, t } = useLanguage();
+  const { dataVersion } = useSite();
+  const [items, setItems] = useState<EquipmentItem[]>(INITIAL_EQUIPMENTS);
+
+  useEffect(() => {
+    let active = true;
+    dataService
+      .listEquipments()
+      .then((list) => {
+        if (active && list.length > 0) setItems(list);
+      })
+      .catch(() => {
+        // keep default fallback
+      });
+    return () => {
+      active = false;
+    };
+  }, [dataVersion]);
 
   return (
     <section className="py-14 sm:py-20 bg-white">
@@ -30,7 +51,7 @@ export function EquipmentPreview() {
         </ScrollReveal>
 
         <StaggerGrid className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6">
-          {INITIAL_EQUIPMENTS.map((eq) => (
+          {items.slice(0, 6).map((eq) => (
             <StaggerItem key={eq.id}>
               <div className="h-full rounded-2xl border border-slate-200/80 overflow-hidden bg-slate-50/50 hover:shadow-xl hover:-translate-y-1 transition-all duration-300">
                 <div className="aspect-[4/3] bg-slate-200 overflow-hidden">

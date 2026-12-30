@@ -63,8 +63,10 @@ fs.copyFileSync(path.join(ROOT, 'backend/seo-shell.php'), path.join(OUT_DIR, 'se
 fs.copyFileSync(path.join(ROOT, 'backend/create-admin.php'), path.join(OUT_DIR, 'create-admin.php'));
 
 fs.mkdirSync(path.join(OUT_DIR, 'uploads/projects'), { recursive: true });
+fs.mkdirSync(path.join(OUT_DIR, 'uploads/equipments'), { recursive: true });
 fs.copyFileSync(path.join(ROOT, 'backend/uploads/.htaccess'), path.join(OUT_DIR, 'uploads/.htaccess'));
 fs.writeFileSync(path.join(OUT_DIR, 'uploads/projects/.gitkeep'), '');
+fs.writeFileSync(path.join(OUT_DIR, 'uploads/equipments/.gitkeep'), '');
 
 // Also remove config.local.php if it ever existed in dev
 const localCfg = path.join(OUT_DIR, 'api/config.local.php');

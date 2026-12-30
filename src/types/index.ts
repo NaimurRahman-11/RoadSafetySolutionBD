@@ -74,6 +74,21 @@ export interface EquipmentItem {
   descriptionBn: string;
   specs: string[];
   image: string;
+  idbKey?: string;
+  sortOrder?: number;
+}
+
+export interface CreateEquipmentInput {
+  name: string;
+  nameBn?: string;
+  category: string;
+  categoryBn?: string;
+  description: string;
+  descriptionBn?: string;
+  specs: string[];
+  image?: string;
+  imageBlob?: Blob;
+  sortOrder?: number;
 }
 
 export interface TestimonialItem {

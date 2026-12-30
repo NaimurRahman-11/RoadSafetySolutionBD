@@ -1,7 +1,9 @@
 import type {
   AdminStats,
   AuthSession,
+  CreateEquipmentInput,
   CreateProjectInput,
+  EquipmentItem,
   GalleryItem,
   Inquiry,
   InquiryStatus,
@@ -256,6 +258,45 @@ export const apiStoreAdapter = {
     } catch {
       return null;
     }
+  },
+
+  async listEquipments(): Promise<EquipmentItem[]> {
+    return apiFetch<EquipmentItem[]>('/equipments.php');
+  },
+
+  async createEquipment(input: CreateEquipmentInput): Promise<EquipmentItem> {
+    const fd = new FormData();
+    fd.append('name', input.name);
+    if (input.nameBn) fd.append('nameBn', input.nameBn);
+    fd.append('category', input.category);
+    if (input.categoryBn) fd.append('categoryBn', input.categoryBn);
+    fd.append('description', input.description);
+    if (input.descriptionBn) fd.append('descriptionBn', input.descriptionBn);
+    fd.append('specs', JSON.stringify(input.specs));
+    if (input.sortOrder !== undefined) fd.append('sortOrder', String(input.sortOrder));
+    if (input.imageBlob) fd.append('image', input.imageBlob, 'equipment.webp');
+    return apiFetch<EquipmentItem>('/equipments.php', { method: 'POST', body: fd });
+  },
+
+  async updateEquipment(id: string, input: Partial<CreateEquipmentInput>): Promise<EquipmentItem> {
+    const fd = new FormData();
+    fd.append('name', input.name || '');
+    if (input.nameBn !== undefined) fd.append('nameBn', input.nameBn);
+    fd.append('category', input.category || '');
+    if (input.categoryBn !== undefined) fd.append('categoryBn', input.categoryBn);
+    fd.append('description', input.description || '');
+    if (input.descriptionBn !== undefined) fd.append('descriptionBn', input.descriptionBn);
+    fd.append('specs', JSON.stringify(input.specs || []));
+    if (input.sortOrder !== undefined) fd.append('sortOrder', String(input.sortOrder));
+    if (input.imageBlob) fd.append('image', input.imageBlob, 'equipment.webp');
+    return apiFetch<EquipmentItem>(`/equipments.php?action=update&id=${encodeURIComponent(id)}`, {
+      method: 'POST',
+      body: fd,
+    });
+  },
+
+  async deleteEquipment(id: string): Promise<void> {
+    await apiFetch(`/equipments.php?id=${encodeURIComponent(id)}`, { method: 'DELETE' });
   },
 
   async resetDemoData(): Promise<void> {

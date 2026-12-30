@@ -7,6 +7,7 @@ import {
   LogOut,
   RotateCcw,
   Settings,
+  Wrench,
 } from 'lucide-react';
 import { useSite } from '../../context/SiteContext';
 import { dataService, isDemoMode } from '../../lib/dataService';
@@ -41,6 +42,7 @@ export function AdminLayout({ children, unreadInquiries = 0 }: AdminLayoutProps)
 
   const links = [
     { to: '/admin', label: 'Feed & Projects', icon: LayoutDashboard, end: true },
+    { to: '/admin/equipments', label: 'Equipments', icon: Wrench },
     { to: '/admin/inquiries', label: 'Inquiries', icon: Inbox, badge: unreadInquiries },
     { to: '/admin/settings', label: 'Settings', icon: Settings },
   ];

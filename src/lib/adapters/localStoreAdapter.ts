@@ -1,8 +1,10 @@
-import { INITIAL_SETTINGS, SEED_PROJECTS } from '../../data/seedProjects';
+import { INITIAL_EQUIPMENTS, INITIAL_SETTINGS, SEED_PROJECTS } from '../../data/seedProjects';
 import type {
   AdminStats,
   AuthSession,
+  CreateEquipmentInput,
   CreateProjectInput,
+  EquipmentItem,
   GalleryItem,
   Inquiry,
   InquiryStatus,
@@ -15,6 +17,7 @@ import type {
 const LS_PROJECTS = 'rss_demo_projects_v2';
 const LS_INQUIRIES = 'rss_demo_inquiries_v1';
 const LS_SETTINGS = 'rss_demo_settings_v2';
+const LS_EQUIPMENTS = 'rss_demo_equipments_v1';
 const LS_AUTH = 'rss_demo_auth_v1';
 
 const IDB_NAME = 'rss_demo_media_v1';
@@ -181,6 +184,23 @@ function loadSettingsRaw(): SiteSettings {
   } catch {
     return INITIAL_SETTINGS;
   }
+}
+
+function loadEquipmentsRaw(): EquipmentItem[] {
+  try {
+    const raw = localStorage.getItem(LS_EQUIPMENTS);
+    if (!raw) {
+      localStorage.setItem(LS_EQUIPMENTS, JSON.stringify(INITIAL_EQUIPMENTS));
+      return INITIAL_EQUIPMENTS;
+    }
+    return JSON.parse(raw) as EquipmentItem[];
+  } catch {
+    return INITIAL_EQUIPMENTS;
+  }
+}
+
+function saveEquipmentsRaw(items: EquipmentItem[]): void {
+  localStorage.setItem(LS_EQUIPMENTS, JSON.stringify(items));
 }
 
 export const localStoreAdapter = {
@@ -583,11 +603,94 @@ export const localStoreAdapter = {
     }
   },
 
+  async listEquipments(): Promise<EquipmentItem[]> {
+    const list = loadEquipmentsRaw().sort((a, b) => (a.sortOrder ?? 10) - (b.sortOrder ?? 10));
+    return Promise.all(
+      list.map(async (eq) => ({
+        ...eq,
+        image: await resolveBlobUrl(eq.idbKey, eq.image),
+      }))
+    );
+  },
+
+  async createEquipment(input: CreateEquipmentInput): Promise<EquipmentItem> {
+    const list = loadEquipmentsRaw();
+    const id = `eq-${Date.now()}`;
+    let idbKey: string | undefined;
+    let image = input.image || '/assets/equip-machine.webp';
+    if (input.imageBlob) {
+      idbKey = `${id}-img`;
+      await idbPut(idbKey, input.imageBlob);
+      image = '';
+    }
+    const item: EquipmentItem = {
+      id,
+      name: input.name.trim(),
+      nameBn: (input.nameBn || input.name).trim(),
+      category: input.category.trim(),
+      categoryBn: (input.categoryBn || input.category).trim(),
+      description: input.description.trim(),
+      descriptionBn: (input.descriptionBn || input.description).trim(),
+      specs: input.specs.filter(Boolean),
+      image,
+      idbKey,
+      sortOrder: input.sortOrder ?? list.length + 1,
+    };
+    list.push(item);
+    saveEquipmentsRaw(list);
+    return { ...item, image: await resolveBlobUrl(item.idbKey, item.image) };
+  },
+
+  async updateEquipment(id: string, input: Partial<CreateEquipmentInput>): Promise<EquipmentItem> {
+    const list = loadEquipmentsRaw();
+    const idx = list.findIndex((e) => e.id === id);
+    if (idx === -1) throw new Error('Equipment not found');
+    const cur = list[idx];
+    let idbKey = cur.idbKey;
+    let image = cur.image;
+    if (input.imageBlob) {
+      if (cur.idbKey) {
+        await idbDelete(cur.idbKey);
+        blobUrlCache.delete(cur.idbKey);
+      }
+      idbKey = `${id}-img-${Date.now()}`;
+      await idbPut(idbKey, input.imageBlob);
+      image = '';
+    }
+    const updated: EquipmentItem = {
+      ...cur,
+      name: input.name !== undefined ? input.name.trim() : cur.name,
+      nameBn: input.nameBn !== undefined ? (input.nameBn.trim() || input.name?.trim() || cur.nameBn) : cur.nameBn,
+      category: input.category !== undefined ? input.category.trim() : cur.category,
+      categoryBn: input.categoryBn !== undefined ? (input.categoryBn.trim() || input.category?.trim() || cur.categoryBn) : cur.categoryBn,
+      description: input.description !== undefined ? input.description.trim() : cur.description,
+      descriptionBn: input.descriptionBn !== undefined ? (input.descriptionBn.trim() || input.description?.trim() || cur.descriptionBn) : cur.descriptionBn,
+      specs: input.specs !== undefined ? input.specs.filter(Boolean) : cur.specs,
+      sortOrder: input.sortOrder ?? cur.sortOrder,
+      image,
+      idbKey,
+    };
+    list[idx] = updated;
+    saveEquipmentsRaw(list);
+    return { ...updated, image: await resolveBlobUrl(updated.idbKey, updated.image) };
+  },
+
+  async deleteEquipment(id: string): Promise<void> {
+    const list = loadEquipmentsRaw();
+    const target = list.find((e) => e.id === id);
+    if (target?.idbKey) {
+      await idbDelete(target.idbKey);
+      blobUrlCache.delete(target.idbKey);
+    }
+    saveEquipmentsRaw(list.filter((e) => e.id !== id));
+  },
+
   async resetDemoData(): Promise<void> {
     await idbClearAll();
     blobUrlCache.forEach((url) => URL.revokeObjectURL(url));
     blobUrlCache.clear();
     localStorage.setItem(LS_PROJECTS, JSON.stringify(SEED_PROJECTS));
+    localStorage.setItem(LS_EQUIPMENTS, JSON.stringify(INITIAL_EQUIPMENTS));
     localStorage.removeItem(LS_INQUIRIES);
     localStorage.setItem(LS_SETTINGS, JSON.stringify(INITIAL_SETTINGS));
   },
